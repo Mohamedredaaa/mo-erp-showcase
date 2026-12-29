@@ -4,20 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0d322d" />
-    <title>Mo-ERP — نظام إدارة الموارد ونقاط البيع والمخزون متعدد الفروع</title>
+    <title>Mo-ERP — نظام محاسبة ونقاط بيع ومخزون متعدد الفروع لسطح المكتب</title>
     <meta
       name="description"
-      content="Mo-ERP — نظام سطح مكتب احترافي لإدارة المحاسبة والمخزون ونقاط البيع لنظام ويندوز، يعمل أوفلاين ويزامن تلقائياً مع MySQL ويدعم ZATCA QR وتعدد الفروع والطباعة الصامتة."
+      content="Mo-ERP — نظام سطح مكتب احترافي لنظام ويندوز للمحاسبة والمخزون ونقاط البيع وتعدد الفروع. يعمل أوفلاين ويزامن تلقائياً مع MySQL ويدعم ZATCA Phase-1 QR والطباعة الصامتة وتراخيص Ed25519."
     />
     <meta property="og:title" content="Mo-ERP — Offline-First Multi-Branch Desktop ERP & POS" />
     <meta
       property="og:description"
-      content="جرّب الديمو التفاعلي مباشرة في المتصفح واستعرض شاشات ومعمارية نظام Mo-ERP للمحاسبة ونقاط البيع وتعدد الفروع."
+      content="استعرض شاشات Mo-ERP الحقيقية وجرّب الديمو التفاعلي مباشرة في المتصفح (كلمة المرور: 1234)."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://mohamedredaaa.github.io/mo-erp-showcase/screenshots/01-dashboard.png" />
+    <meta property="og:url" content="https://mohamedredaaa.github.io/mo-erp-showcase/" />
+    <meta
+      property="og:image"
+      content="https://mohamedredaaa.github.io/mo-erp-showcase/screenshots/01-dashboard.png"
+    />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <style>
+      /* Self-hosted Tajawal (Arabic + Latin) — identical to Mo-ERP Desktop */
       @font-face {
         font-family: "Tajawal";
         font-style: normal;
@@ -83,26 +88,36 @@
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
 
+      /* Mo-ERP Exact Cypress & Alabaster Tokens (from src/index.css) */
       :root {
-        --bg: #f6f4ef;
+        --brand: #0f766e;
+        --brand-strong: #0b5f58;
+        --brand-soft: #e7f4f1;
+        --brand-ink: #11534c;
+        --cypress-1: #0d322d;
+        --cypress-2: #092521;
+        --cypress-3: #071c19;
+        --cypress-line: #163e38;
+        --cypress-accent: #53cbb5;
+        --cypress-mint: #2dd4bf;
+        --on-cypress: #f5faf9;
+        --on-cypress-2: #d7ede8;
+        --on-cypress-muted: #a6cfc7;
+        --ink: #14231f;
+        --ink-2: #354541;
+        --muted: #4e5e5a;
+        --line: #dde5e3;
+        --line-soft: #eaf0ee;
         --surface: #ffffff;
-        --surface-soft: #eef3f0;
-        --cypress: #0d322d;
-        --cypress-deep: #08221e;
-        --teal: #0f766e;
-        --teal-hover: #0b5d56;
-        --gold: #b45309;
-        --ink: #0f1f1d;
-        --ink-muted: #425956;
-        --ink-on-dark: #f2f7f5;
-        --ink-on-dark-muted: #b6d1cb;
-        --border: rgba(13, 50, 45, 0.12);
-        --border-strong: rgba(13, 50, 45, 0.22);
-        --shadow-sm: 0 2px 10px rgba(13, 50, 45, 0.06);
-        --shadow-md: 0 14px 36px rgba(13, 50, 45, 0.1);
-        --shadow-lg: 0 28px 64px rgba(8, 34, 30, 0.18);
-        --radius-md: 16px;
-        --radius-lg: 24px;
+        --surface-subtle: #f7faf9;
+        --canvas: #f4f6f5;
+        --warn: #9a5208;
+        --warn-soft: #fff3dd;
+        --focus-ring: #0f766e;
+        --scrollbar-thumb: #7b908b;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --shadow-card: 0 1px 2px rgba(15, 35, 31, 0.04), 0 12px 32px rgba(15, 35, 31, 0.06);
+        --shadow-stage: 0 2px 6px rgba(7, 28, 25, 0.08), 0 24px 60px rgba(7, 28, 25, 0.16);
       }
 
       *,
@@ -113,11 +128,13 @@
 
       html {
         scroll-behavior: smooth;
-        background-color: var(--bg);
+        background: var(--canvas);
         color: var(--ink);
-        font-family: "Tajawal", system-ui, -apple-system, sans-serif;
+        font-family: "Tajawal", ui-sans-serif, system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
-        scrollbar-color: var(--teal) var(--bg);
+        font-synthesis: none;
+        scrollbar-color: var(--scrollbar-thumb) var(--canvas);
+        scrollbar-width: thin;
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -128,26 +145,48 @@
 
       body {
         margin: 0;
-        line-height: 1.7;
-        background-color: var(--bg);
+        min-width: 320px;
+        min-height: 100vh;
+        background: var(--canvas);
         color: var(--ink);
+        font-size: 16px;
+        line-height: 1.65;
+      }
+
+      html[lang="ar"] h1,
+      html[lang="ar"] h2,
+      html[lang="ar"] h3,
+      html[lang="ar"] p,
+      html[lang="ar"] button,
+      html[lang="ar"] a {
+        letter-spacing: 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        text-wrap: balance;
+      }
+
+      p {
+        text-wrap: pretty;
       }
 
       ::selection {
-        background: rgba(15, 118, 110, 0.2);
-        color: var(--cypress-deep);
+        background: var(--brand-soft);
+        color: var(--ink);
       }
 
       :focus-visible {
-        outline: 3px solid var(--teal);
-        outline-offset: 3px;
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 2px;
         border-radius: 6px;
       }
 
       a {
         color: inherit;
         text-decoration: none;
-        text-underline-offset: 4px;
+        text-underline-offset: 0.22em;
       }
 
       img {
@@ -156,7 +195,19 @@
         height: auto;
       }
 
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+
       .ltr {
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-variant-numeric: tabular-nums;
         direction: ltr;
         unicode-bidi: isolate;
       }
@@ -165,35 +216,39 @@
         font-variant-numeric: tabular-nums;
       }
 
+      /* Skip Link */
       .skip-link {
-        position: absolute;
-        inset-inline-start: 1rem;
-        inset-block-start: -4rem;
-        background: var(--cypress);
-        color: #fff;
-        padding: 0.65rem 1.1rem;
+        position: fixed;
+        inset-block-start: 12px;
+        inset-inline-start: 12px;
+        z-index: 200;
         border-radius: 10px;
+        padding: 10px 16px;
+        background: var(--brand);
+        color: #ffffff;
+        font-size: 14px;
         font-weight: 700;
-        z-index: 100;
+        box-shadow: 0 10px 24px rgba(15, 35, 31, 0.22);
+        transform: translateY(-200%);
       }
 
-      .skip-link:focus {
-        inset-block-start: 1rem;
+      .skip-link:focus-visible {
+        transform: translateY(0);
       }
 
       .wrap {
-        width: min(1180px, 100% - 2.5rem);
+        width: min(1320px, 100% - 2.5rem);
         margin-inline: auto;
       }
 
-      /* Topbar */
+      /* Top Utility Bar — Matches Mo-ERP App Shell */
       .topbar {
         position: sticky;
         inset-block-start: 0;
-        z-index: 40;
-        background: rgba(246, 244, 239, 0.9);
-        backdrop-filter: blur(12px);
-        border-block-end: 1px solid var(--border);
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        border-block-end: 1px solid var(--line);
       }
 
       .topbar-inner {
@@ -201,72 +256,86 @@
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
-        padding-block: 0.85rem;
+        min-height: 66px;
       }
 
-      .brand {
+      .brand-lockup {
         display: inline-flex;
         align-items: center;
-        gap: 0.7rem;
-        font-weight: 800;
-        font-size: 1.15rem;
-        color: var(--cypress);
+        gap: 11px;
+        min-width: 0;
       }
 
-      .brand img {
-        width: 36px;
-        height: 36px;
+      .brand-lockup img {
+        width: 38px;
+        height: 38px;
+        flex: none;
         border-radius: 10px;
       }
 
-      .nav-links {
+      .brand-lockup strong {
+        display: block;
+        color: var(--ink);
+        font-size: 19px;
+        font-weight: 800;
+        line-height: 1.15;
+      }
+
+      .brand-lockup small {
+        display: block;
+        color: var(--muted);
+        font-size: 12.5px;
+        line-height: 1.25;
+      }
+
+      .top-nav {
         display: flex;
         align-items: center;
-        gap: 1.4rem;
-        font-weight: 600;
-        font-size: 0.96rem;
-        color: var(--ink-muted);
+        gap: 1.5rem;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--ink-2);
       }
 
-      .nav-links a:hover {
-        color: var(--cypress);
+      .top-nav a {
+        padding-block: 6px;
+        transition: color 0.16s var(--ease-out);
       }
 
-      .nav-actions {
+      .top-nav a:hover {
+        color: var(--brand-strong);
+      }
+
+      .top-actions {
         display: flex;
         align-items: center;
-        gap: 0.6rem;
+        gap: 8px;
       }
 
+      /* Buttons — Same geometry and weight as Mo-ERP desktop controls */
       .btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 0.5rem;
-        padding: 0.65rem 1.25rem;
-        border-radius: 12px;
-        font-family: inherit;
-        font-weight: 700;
-        font-size: 0.95rem;
+        gap: 8px;
+        min-height: 40px;
+        padding: 0 16px;
+        border-radius: 11px;
         border: 1px solid transparent;
-        cursor: pointer;
-        transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .btn {
-          transition: background-color 120ms ease, border-color 120ms ease;
-        }
+        font-size: 14.5px;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: background-color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.16s var(--ease-out);
       }
 
       .btn-primary {
-        background: var(--teal);
+        background: var(--brand);
         color: #ffffff;
-        box-shadow: 0 8px 20px rgba(15, 118, 110, 0.24);
+        box-shadow: 0 6px 16px rgba(15, 118, 110, 0.22);
       }
 
       .btn-primary:hover {
-        background: var(--teal-hover);
+        background: var(--brand-strong);
       }
 
       @media (prefers-reduced-motion: no-preference) {
@@ -277,400 +346,737 @@
 
       .btn-secondary {
         background: var(--surface);
-        color: var(--cypress);
-        border-color: var(--border-strong);
+        color: var(--ink);
+        border-color: var(--line);
       }
 
       .btn-secondary:hover {
-        background: var(--surface-soft);
-        border-color: var(--cypress);
+        background: var(--surface-subtle);
+        border-color: #b8ccc7;
       }
 
-      .btn-dark-outline {
-        background: rgba(255, 255, 255, 0.08);
-        color: var(--ink-on-dark);
-        border-color: rgba(255, 255, 255, 0.22);
+      .btn-lang {
+        min-height: 40px;
+        padding: 0 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--surface-subtle);
+        color: var(--ink);
+        font-size: 13.5px;
+        font-weight: 700;
       }
 
-      .btn-dark-outline:hover {
-        background: rgba(255, 255, 255, 0.16);
+      .btn-lang:hover {
+        border-color: var(--brand);
+        color: var(--brand-strong);
+        background: var(--brand-soft);
       }
 
       .btn-lg {
-        padding: 0.9rem 1.7rem;
-        font-size: 1.05rem;
-        border-radius: 14px;
+        min-height: 48px;
+        padding: 0 22px;
+        font-size: 15.5px;
+        border-radius: 12px;
       }
 
-      /* Hero */
-      .hero {
-        padding-block: 3.5rem 4rem;
+      .btn-cypress {
+        background: #ffffff;
+        color: var(--cypress-3);
+        box-shadow: 0 8px 22px rgba(7, 28, 25, 0.28);
       }
 
-      .hero-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-        gap: 2.5rem;
-        align-items: center;
+      .btn-cypress:hover {
+        background: var(--brand-soft);
       }
 
-      .hero h1 {
-        margin: 0 0 1rem;
-        font-size: clamp(2rem, 3.8vw, 3.25rem);
-        line-height: 1.25;
-        font-weight: 800;
-        color: var(--cypress-deep);
-        text-wrap: balance;
+      /* Hero Intro & Interactive Module Cockpit */
+      .stage-section {
+        padding-block: 24px 36px;
       }
 
-      .hero-lead {
-        margin: 0 0 1.75rem;
-        font-size: 1.12rem;
-        color: var(--ink-muted);
-        max-inline-size: 56ch;
-      }
-
-      .hero-cta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.85rem;
-        align-items: center;
-        margin-block-end: 1.5rem;
-      }
-
-      .demo-note {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.65rem 1.1rem;
-        padding: 0.85rem 1.1rem;
-        border-radius: 14px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        font-size: 0.92rem;
-        color: var(--ink-muted);
-        box-shadow: var(--shadow-sm);
-      }
-
-      .demo-note strong {
-        color: var(--cypress);
-      }
-
-      .pass-chip {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.15rem 0.6rem;
-        border-radius: 8px;
-        background: var(--surface-soft);
-        border: 1px solid var(--border-strong);
-        color: var(--cypress-deep);
-        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-        font-weight: 700;
-        font-size: 0.9rem;
-      }
-
-      .hero-stage {
-        position: relative;
-        border-radius: var(--radius-lg);
-        background: var(--cypress);
-        padding: 0.75rem;
-        box-shadow: var(--shadow-lg);
-      }
-
-      .window-chrome {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0.25rem 0.55rem 0.65rem;
-        color: var(--ink-on-dark-muted);
-        font-size: 0.82rem;
-      }
-
-      .window-dots {
-        display: inline-flex;
-        gap: 0.4rem;
-      }
-
-      .window-dots span {
-        width: 10px;
-        height: 10px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.25);
-      }
-
-      .hero-stage img {
-        width: 100%;
-        border-radius: 14px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-      }
-
-      /* Proof strip */
-      .proof-strip {
-        margin-block: 0.5rem 4rem;
-        background: var(--cypress);
-        color: var(--ink-on-dark);
-        border-radius: var(--radius-lg);
-        padding: 1.8rem 2rem;
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1.5rem;
-        box-shadow: var(--shadow-md);
-      }
-
-      .proof-item {
-        display: flex;
-        flex-direction: column;
-        gap: 0.25rem;
-      }
-
-      .proof-item strong {
-        font-size: 1.55rem;
-        font-weight: 800;
-        line-height: 1.25;
-        color: #ffffff;
-      }
-
-      .proof-item span {
-        font-size: 0.92rem;
-        color: var(--ink-on-dark-muted);
-      }
-
-      /* Sections */
-      section.block {
-        padding-block: 3.5rem;
-      }
-
-      .section-head {
+      .stage-intro {
         display: flex;
         flex-wrap: wrap;
         align-items: flex-end;
         justify-content: space-between;
-        gap: 1rem 2rem;
-        margin-block-end: 2.2rem;
+        gap: 16px 28px;
+        margin-block-end: 20px;
       }
 
-      .section-head h2 {
-        margin: 0 0 0.45rem;
-        font-size: clamp(1.6rem, 2.7vw, 2.25rem);
+      .stage-intro-copy {
+        max-inline-size: 68ch;
+      }
+
+      .stage-intro h1 {
+        margin: 0 0 8px;
+        font-size: clamp(1.85rem, 3.1vw, 2.75rem);
         font-weight: 800;
-        line-height: 1.3;
-        color: var(--cypress-deep);
-      }
-
-      .section-head p {
-        margin: 0;
-        max-inline-size: 62ch;
-        color: var(--ink-muted);
-        font-size: 1.03rem;
-      }
-
-      /* Editorial feature rows (asymmetric alternating split, not repetitive icon-card grids) */
-      .pillars {
-        display: flex;
-        flex-direction: column;
-        gap: 1.4rem;
-      }
-
-      .pillar-row {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-        gap: 2rem;
-        align-items: center;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
-        padding: 1.75rem;
-        box-shadow: var(--shadow-sm);
-      }
-
-      .pillar-row.reverse {
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      }
-
-      .pillar-row.reverse .pillar-copy {
-        order: 2;
-      }
-
-      .pillar-copy h3 {
-        margin: 0 0 0.65rem;
-        font-size: 1.4rem;
-        font-weight: 800;
-        color: var(--cypress-deep);
-      }
-
-      .pillar-copy p {
-        margin: 0 0 1.1rem;
-        color: var(--ink-muted);
-        font-size: 1rem;
-      }
-
-      .pillar-points {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 0.55rem;
-      }
-
-      .pillar-points li {
-        display: flex;
-        align-items: flex-start;
-        gap: 0.55rem;
-        font-size: 0.95rem;
+        line-height: 1.24;
         color: var(--ink);
-        font-weight: 500;
       }
 
-      .pillar-points svg {
-        flex-shrink: 0;
-        margin-block-start: 0.3rem;
-        color: var(--teal);
+      .stage-intro p {
+        margin: 0;
+        font-size: 1.05rem;
+        color: var(--ink-2);
+        max-inline-size: 62ch;
       }
 
-      .shot-trigger {
+      .stage-intro-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .sandbox-key-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 0 14px;
+        border-radius: 12px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--ink-2);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .sandbox-key-pill code {
+        padding: 2px 8px;
+        border-radius: 7px;
+        background: var(--brand-soft);
+        color: var(--brand-ink);
+        font-weight: 800;
+        font-size: 14px;
+      }
+
+      /* The Live Cypress-Rail Cockpit */
+      .cockpit {
+        display: grid;
+        grid-template-columns: 300px minmax(0, 1fr);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--cypress-line);
+        background: var(--surface);
+        box-shadow: var(--shadow-stage);
+      }
+
+      .cockpit-rail {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 16px;
+        background: linear-gradient(162deg, var(--cypress-1) 0%, var(--cypress-2) 55%, var(--cypress-3) 100%);
+        color: var(--on-cypress);
+        border-inline-end: 1px solid var(--cypress-line);
+      }
+
+      .rail-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 0 6px 12px;
+        border-block-end: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .rail-header span {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--on-cypress-muted);
+      }
+
+      .rail-counter {
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(83, 203, 181, 0.16);
+        color: #99f6e4;
+      }
+
+      .module-list {
+        display: grid;
+        gap: 4px;
+      }
+
+      .module-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 11px;
+        border: 1px solid transparent;
+        border-radius: 11px;
+        background: transparent;
+        color: var(--on-cypress-2);
+        text-align: start;
+        transition: background-color 0.15s var(--ease-out), border-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
+      }
+
+      .module-btn:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+      }
+
+      .module-btn[aria-selected="true"] {
+        background: rgba(15, 118, 110, 0.42);
+        border-color: rgba(83, 203, 181, 0.55);
+        color: #ffffff;
+      }
+
+      .module-btn:focus-visible {
+        outline-color: #5eead4;
+      }
+
+      .module-btn svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        color: var(--cypress-accent);
+      }
+
+      .module-btn-text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .module-btn-text strong {
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .module-btn-text small {
+        font-size: 12px;
+        color: var(--on-cypress-muted);
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .module-btn[aria-selected="true"] .module-btn-text small {
+        color: #d1fae5;
+      }
+
+      .rail-footer {
+        padding-block-start: 14px;
+        border-block-start: 1px solid rgba(255, 255, 255, 0.1);
+        display: grid;
+        gap: 8px;
+      }
+
+      .rail-footer-note {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--on-cypress-muted);
+        line-height: 1.5;
+      }
+
+      /* Right Viewport Panel inside Cockpit */
+      .cockpit-viewport {
+        display: flex;
+        flex-direction: column;
+        background: var(--surface-subtle);
+        min-width: 0;
+      }
+
+      .viewport-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 14px;
+        background: var(--surface);
+        border-block-end: 1px solid var(--line);
+      }
+
+      .viewport-title {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+
+      .viewport-title strong {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--ink);
+        line-height: 1.25;
+      }
+
+      .viewport-title span {
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.35;
+      }
+
+      .viewport-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .icon-step-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        transition: background-color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
+      }
+
+      .icon-step-btn:hover {
+        background: var(--brand-soft);
+        border-color: var(--brand);
+        color: var(--brand-strong);
+      }
+
+      html[dir="rtl"] .flip-rtl {
+        transform: scaleX(-1);
+      }
+
+      .viewport-canvas {
+        padding: 14px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .stage-frame-btn {
         display: block;
         width: 100%;
         padding: 0;
-        border: 1px solid var(--border-strong);
-        border-radius: 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
         overflow: hidden;
-        background: var(--surface-soft);
+        background: var(--surface);
         cursor: zoom-in;
-        box-shadow: var(--shadow-sm);
-        transition: box-shadow 180ms ease, transform 180ms ease;
+        box-shadow: var(--shadow-card);
       }
 
-      .shot-trigger:hover {
-        box-shadow: var(--shadow-md);
-      }
-
-      @media (prefers-reduced-motion: no-preference) {
-        .shot-trigger:hover {
-          transform: translateY(-2px);
-        }
-      }
-
-      .shot-trigger img {
+      .stage-frame-btn img {
         width: 100%;
         aspect-ratio: 16 / 10;
         object-fit: cover;
         object-position: top;
       }
 
-      /* Full gallery strip */
-      .gallery-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem;
+      .cockpit-rail {
+        min-width: 0;
       }
 
-      .gallery-item {
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 0.7rem;
-      }
-
-      .gallery-item figcaption {
-        display: flex;
-        flex-direction: column;
-        gap: 0.15rem;
-        padding-inline: 0.25rem;
-      }
-
-      .gallery-item figcaption strong {
-        font-size: 1.05rem;
-        color: var(--cypress-deep);
-      }
-
-      .gallery-item figcaption span {
-        font-size: 0.92rem;
-        color: var(--ink-muted);
-      }
-
-      /* Architecture & Security table section */
-      .spec-panel {
-        background: var(--cypress-deep);
-        color: var(--ink-on-dark);
-        border-radius: var(--radius-lg);
-        padding: 2.5rem;
-        box-shadow: var(--shadow-lg);
-      }
-
-      .spec-panel h2 {
-        margin: 0 0 0.5rem;
-        font-size: clamp(1.55rem, 2.5vw, 2.1rem);
-        color: #ffffff;
-      }
-
-      .spec-panel .spec-intro {
-        margin: 0 0 2rem;
-        color: var(--ink-on-dark-muted);
-        max-inline-size: 66ch;
-      }
-
-      .spec-list {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.25rem 2.2rem;
-        border-block-start: 1px solid rgba(255, 255, 255, 0.14);
-        padding-block-start: 1.75rem;
-      }
-
-      .spec-row {
-        display: flex;
-        flex-direction: column;
-        gap: 0.35rem;
-        padding-block-end: 1.1rem;
-        border-block-end: 1px solid rgba(255, 255, 255, 0.1);
-      }
-
-      .spec-row dt {
-        font-weight: 800;
-        font-size: 1.05rem;
-        color: #ffffff;
-      }
-
-      .spec-row dd {
-        margin: 0;
-        font-size: 0.94rem;
-        color: var(--ink-on-dark-muted);
-      }
-
-      /* Final CTA banner */
-      .cta-banner {
-        margin-block: 3.5rem 2rem;
-        background: var(--surface);
-        border: 1px solid var(--border-strong);
-        border-radius: var(--radius-lg);
-        padding: 2.5rem 2rem;
+      .viewport-highlights {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 1.5rem;
-        box-shadow: var(--shadow-md);
+        gap: 10px 18px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: var(--surface);
+        border: 1px solid var(--line-soft);
       }
 
-      .cta-banner h2 {
-        margin: 0 0 0.35rem;
-        font-size: 1.65rem;
-        color: var(--cypress-deep);
+      .viewport-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
       }
 
-      .cta-banner p {
+      .tag-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 8px;
+        background: var(--brand-soft);
+        color: var(--brand-ink);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .zoom-hint {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      /* Verified Metrics Ledger */
+      .ledger-band {
+        margin-block: 10px 0;
+        border-radius: 18px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        box-shadow: var(--shadow-card);
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .ledger-cell {
+        padding: 22px 24px;
+        border-inline-end: 1px solid var(--line-soft);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .ledger-cell:last-child {
+        border-inline-end: 0;
+      }
+
+      .ledger-cell strong {
+        font-size: 1.45rem;
+        font-weight: 800;
+        color: var(--brand-strong);
+        line-height: 1.25;
+        text-align: start;
+      }
+
+      .ledger-cell b {
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .ledger-cell span {
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      /* Operational Deep-Dive Spreads */
+      section.content-section {
+        padding-block: 64px 0;
+      }
+
+      .section-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 14px 24px;
+        margin-block-end: 28px;
+      }
+
+      .section-heading h2 {
+        margin: 0 0 6px;
+        font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+        font-weight: 800;
+        line-height: 1.28;
+        color: var(--ink);
+      }
+
+      .section-heading p {
         margin: 0;
-        color: var(--ink-muted);
-        max-inline-size: 56ch;
+        max-inline-size: 64ch;
+        color: var(--ink-2);
+        font-size: 1rem;
       }
 
-      /* Footer */
-      footer {
-        padding-block: 2rem 3rem;
-        border-block-start: 1px solid var(--border);
-        color: var(--ink-muted);
-        font-size: 0.92rem;
+      .spreads {
+        display: grid;
+        gap: 24px;
+      }
+
+      .spread {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.3fr);
+        gap: 28px;
+        align-items: center;
+        padding: 26px;
+        border-radius: 20px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-card);
+      }
+
+      .spread.flip {
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.95fr);
+      }
+
+      .spread.flip .spread-copy {
+        order: 2;
+      }
+
+      .spread-copy h3 {
+        margin: 0 0 10px;
+        font-size: 1.38rem;
+        font-weight: 800;
+        color: var(--ink);
+        line-height: 1.32;
+      }
+
+      .spread-copy p {
+        margin: 0 0 16px;
+        color: var(--ink-2);
+        font-size: 0.98rem;
+      }
+
+      .proof-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+        border-block-start: 1px solid var(--line-soft);
+        padding-block-start: 14px;
+      }
+
+      .proof-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 0.94rem;
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .proof-list svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        margin-block-start: 4px;
+        color: var(--brand);
+      }
+
+      .shot-btn {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--surface-subtle);
+        cursor: zoom-in;
+        transition: box-shadow 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+      }
+
+      .shot-btn:hover {
+        box-shadow: 0 14px 32px rgba(15, 35, 31, 0.12);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .shot-btn:hover {
+          transform: translateY(-2px);
+        }
+      }
+
+      .shot-btn img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        object-position: top;
+      }
+
+      /* Architecture & Security Specification Panel */
+      .blueprint-sheet {
+        border-radius: 22px;
+        background: linear-gradient(162deg, var(--cypress-1) 0%, var(--cypress-2) 55%, var(--cypress-3) 100%);
+        color: var(--on-cypress);
+        border: 1px solid var(--cypress-line);
+        padding: 36px;
+        box-shadow: var(--shadow-stage);
+      }
+
+      .blueprint-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px 24px;
+        padding-block-end: 24px;
+        border-block-end: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .blueprint-head h2 {
+        margin: 0 0 6px;
+        font-size: clamp(1.5rem, 2.4vw, 2rem);
+        font-weight: 800;
+        color: #ffffff;
+      }
+
+      .blueprint-head p {
+        margin: 0;
+        max-inline-size: 64ch;
+        color: var(--on-cypress-2);
+        font-size: 0.98rem;
+      }
+
+      .blueprint-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 36px;
+        margin-block-start: 8px;
+      }
+
+      .spec-entry {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: 14px;
+        padding-block: 20px;
+        border-block-end: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .spec-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(83, 203, 181, 0.14);
+        border: 1px solid rgba(83, 203, 181, 0.34);
+        color: #99f6e4;
+      }
+
+      .spec-badge svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .spec-entry h3 {
+        margin: 0 0 4px;
+        font-size: 1.06rem;
+        font-weight: 800;
+        color: #ffffff;
+      }
+
+      .spec-entry p {
+        margin: 0;
+        font-size: 0.93rem;
+        color: var(--on-cypress-muted);
+        line-height: 1.65;
+      }
+
+      /* Technical Stack Matrix */
+      .comparison-table-wrap {
+        border-radius: 18px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        overflow-x: auto;
+        box-shadow: var(--shadow-card);
+      }
+
+      .spec-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 640px;
+        text-align: start;
+      }
+
+      .spec-table th,
+      .spec-table td {
+        padding: 15px 20px;
+        border-block-end: 1px solid var(--line-soft);
+        vertical-align: top;
+      }
+
+      .spec-table thead th {
+        background: var(--surface-subtle);
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 800;
+        border-block-end: 1px solid var(--line);
+      }
+
+      .spec-table tbody tr:last-child td {
+        border-block-end: 0;
+      }
+
+      .spec-table td:first-child {
+        font-weight: 800;
+        color: var(--brand-strong);
+        white-space: nowrap;
+      }
+
+      .spec-table td {
+        font-size: 14.5px;
+        color: var(--ink-2);
+      }
+
+      @media (max-width: 600px) {
+        .spec-table {
+          min-width: 0;
+        }
+        .spec-table thead {
+          display: none;
+        }
+        .spec-table tbody,
+        .spec-table tr,
+        .spec-table td {
+          display: block;
+          width: 100%;
+        }
+        .spec-table tr {
+          padding: 14px 16px;
+          border-block-end: 1px solid var(--line-soft);
+        }
+        .spec-table tr:last-child {
+          border-block-end: 0;
+        }
+        .spec-table td {
+          padding: 3px 0;
+          border: 0;
+          white-space: normal;
+        }
+        .spec-table td:nth-child(2) {
+          font-size: 13px;
+          color: var(--muted);
+          text-align: start;
+        }
+      }
+
+      /* Launch Banner & Footer */
+      .launch-banner {
+        margin-block: 64px 40px;
+        border-radius: 22px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        padding: 32px 34px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        box-shadow: var(--shadow-card);
+      }
+
+      .launch-banner h2 {
+        margin: 0 0 6px;
+        font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .launch-banner p {
+        margin: 0;
+        max-inline-size: 58ch;
+        color: var(--ink-2);
+      }
+
+      .site-footer {
+        border-block-start: 1px solid var(--line);
+        background: var(--surface);
+        padding-block: 24px;
+        color: var(--muted);
+        font-size: 14px;
       }
 
       .footer-inner {
@@ -678,19 +1084,33 @@
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 1rem;
+        gap: 12px 20px;
       }
 
-      /* Native Lightbox Dialog (Modern Web Guidance) */
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        font-weight: 700;
+        color: var(--ink-2);
+      }
+
+      .footer-links a:hover {
+        color: var(--brand-strong);
+        text-decoration: underline;
+      }
+
+      /* Native Top-Layer Lightbox Dialog */
       dialog.lightbox {
-        width: min(1180px, calc(100vw - 2rem));
+        width: min(1200px, calc(100vw - 2rem));
         max-height: calc(100dvh - 2rem);
         padding: 0;
-        border: 1px solid rgba(255, 255, 255, 0.16);
+        border: 1px solid var(--cypress-line);
         border-radius: 18px;
-        background: var(--cypress-deep);
-        color: var(--ink-on-dark);
-        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+        background: var(--cypress-3);
+        color: var(--on-cypress);
+        box-shadow: 0 32px 84px rgba(0, 0, 0, 0.55);
         overflow: hidden;
       }
 
@@ -699,7 +1119,7 @@
       }
 
       dialog.lightbox::backdrop {
-        background: rgba(8, 22, 20, 0.82);
+        background: rgba(7, 28, 25, 0.84);
         overflow: hidden;
         overscroll-behavior: contain;
       }
@@ -708,35 +1128,35 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1rem;
-        padding: 0.9rem 1.25rem;
+        gap: 12px;
+        padding: 14px 18px;
         border-block-end: 1px solid rgba(255, 255, 255, 0.12);
       }
 
       .lightbox-head h1 {
         margin: 0;
-        font-size: 1.05rem;
+        font-size: 16px;
         font-weight: 700;
         color: #ffffff;
       }
 
       .lightbox-close {
-        background: rgba(255, 255, 255, 0.12);
+        min-height: 36px;
+        padding: 0 14px;
+        border-radius: 9px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.1);
         color: #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 10px;
-        padding: 0.4rem 0.9rem;
-        font-family: inherit;
+        font-size: 13.5px;
         font-weight: 700;
-        cursor: pointer;
       }
 
       .lightbox-close:hover {
-        background: rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.2);
       }
 
       .lightbox-body {
-        padding: 1rem;
+        padding: 14px;
         overflow: auto;
         max-height: calc(100dvh - 7rem);
       }
@@ -746,56 +1166,186 @@
         border-radius: 12px;
       }
 
-      @media (max-width: 960px) {
-        .hero-grid,
-        .pillar-row,
-        .pillar-row.reverse,
-        .spec-list {
-          grid-template-columns: 1fr;
+      /* Responsive Breakpoints */
+      @media (max-width: 1040px) {
+        .cockpit {
+          grid-template-columns: minmax(0, 1fr);
         }
-        .pillar-row.reverse .pillar-copy {
-          order: 0;
+        .cockpit-rail {
+          border-inline-end: 0;
+          border-block-end: 1px solid var(--cypress-line);
+          padding: 14px;
         }
-        .proof-strip {
+        .module-list {
+          display: flex;
+          gap: 6px;
+          overflow-x: auto;
+          max-width: 100%;
+          padding-block-end: 4px;
+          scrollbar-width: none;
+        }
+        .module-list::-webkit-scrollbar {
+          display: none;
+        }
+        .module-btn {
+          flex: 0 0 auto;
+          width: auto;
+          min-height: 40px;
+          padding: 6px 12px;
+        }
+        .module-btn-text small {
+          display: none;
+        }
+        .rail-footer {
+          display: none;
+        }
+        .ledger-band {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
-        .nav-links {
+        .ledger-cell:nth-child(2n) {
+          border-inline-end: 0;
+        }
+        .ledger-cell:nth-child(-n + 2) {
+          border-block-end: 1px solid var(--line-soft);
+        }
+        .spread,
+        .spread.flip,
+        .blueprint-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .spread.flip .spread-copy {
+          order: 0;
+        }
+      }
+
+      @media (max-width: 820px) {
+        .top-nav {
+          display: none;
+        }
+        .brand-lockup small {
           display: none;
         }
       }
 
-      @media (max-width: 640px) {
-        .gallery-grid,
-        .proof-strip {
-          grid-template-columns: 1fr;
-        }
+      @media (max-width: 600px) {
         .wrap {
-          width: min(1180px, 100% - 1.5rem);
+          width: min(1320px, 100% - 1.25rem);
         }
-        .spec-panel,
-        .cta-banner {
-          padding: 1.5rem;
+        .topbar-inner {
+          min-height: 56px;
+        }
+        .stage-section {
+          padding-block: 12px 24px;
+        }
+        .stage-intro {
+          gap: 10px;
+          margin-block-end: 14px;
+        }
+        .stage-intro h1 {
+          font-size: 1.48rem;
+          margin-block-end: 4px;
+        }
+        .stage-intro p {
+          font-size: 0.92rem;
+          line-height: 1.5;
+        }
+        .stage-intro-actions {
+          width: 100%;
+          gap: 8px;
+        }
+        .stage-intro-actions .btn-lg {
+          flex: 1 1 auto;
+          min-height: 44px;
+          padding: 0 14px;
+          font-size: 14px;
+        }
+        .sandbox-key-pill {
+          min-height: 44px;
+          padding: 0 10px;
+          font-size: 13px;
+        }
+        .cockpit-rail {
+          padding: 10px 12px;
+          gap: 8px;
+        }
+        .rail-header {
+          padding-block-end: 6px;
+        }
+        .viewport-bar {
+          padding: 10px 12px;
+        }
+        .viewport-title strong {
+          font-size: 14.5px;
+        }
+        .viewport-title span {
+          display: none;
+        }
+        .viewport-canvas {
+          padding: 10px;
+          gap: 8px;
+        }
+        .stage-frame-btn img {
+          aspect-ratio: 16 / 10;
+          object-fit: contain;
+          background: var(--surface);
+        }
+        .viewport-highlights {
+          padding: 8px 10px;
+        }
+        .zoom-hint {
+          display: none;
+        }
+        .ledger-band {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .ledger-cell {
+          border-inline-end: 0;
+          border-block-end: 1px solid var(--line-soft);
+          padding: 16px;
+        }
+        .ledger-cell:last-child {
+          border-block-end: 0;
+        }
+        .spread,
+        .blueprint-sheet,
+        .launch-banner {
+          padding: 18px;
+        }
+        .top-actions .btn-secondary {
+          display: none;
         }
       }
     </style>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">انتقال إلى المحتوى الرئيسي</a>
+    <a class="skip-link" href="#main-content" data-i18n="skip">انتقال إلى المحتوى الرئيسي</a>
 
     <header class="topbar">
       <div class="wrap topbar-inner">
-        <a class="brand" href="#top">
-          <img src="./favicon.svg" alt="" width="36" height="36" />
-          <span>Mo-ERP</span>
+        <a class="brand-lockup" href="#top">
+          <img src="./favicon.svg" alt="" width="38" height="38" />
+          <span>
+            <strong class="ltr">Mo-ERP</strong>
+            <small data-i18n="brandSub">محاسبة ومخزون ونقاط بيع متعددة الفروع</small>
+          </span>
         </a>
 
-        <nav class="nav-links" aria-label="التنقل الرئيسي">
-          <a href="#strengths">نقاط القوة</a>
-          <a href="#screens">شاشات النظام</a>
-          <a href="#architecture">المعمارية والأمان</a>
+        <nav class="top-nav" aria-label="التنقل الرئيسي" data-i18n-aria="navAria">
+          <a href="#cockpit" data-i18n="navScreens">مقصورة الشاشات</a>
+          <a href="#operations" data-i18n="navOps">التشغيل اليومي</a>
+          <a href="#architecture" data-i18n="navArch">المعمارية والأمان</a>
+          <a href="#comparison" data-i18n="navSpecs">المواصفات الفنية</a>
         </nav>
 
-        <div class="nav-actions">
+        <div class="top-actions">
+          <button
+            type="button"
+            id="lang-toggle"
+            class="btn-lang"
+            aria-label="Switch language to English"
+          >
+            EN
+          </button>
           <a
             class="btn btn-secondary"
             href="https://github.com/Mohamedredaaa/mo-erp-showcase"
@@ -804,123 +1354,166 @@
           >
             GitHub
           </a>
-          <a class="btn btn-primary" href="./demo/">جرّب الديمو الحي</a>
+          <a class="btn btn-primary" href="./demo/" data-i18n="navDemo">جرّب الديمو الحي</a>
         </div>
       </div>
     </header>
 
     <main id="main-content">
-      <section id="top" class="hero">
-        <div class="wrap hero-grid">
-          <div>
-            <h1>نظام المحاسبة ونقاط البيع الذي لا يتوقف عند انقطاع الإنترنت</h1>
-            <p class="hero-lead">
-              <strong>Mo-ERP</strong> تطبيق سطح مكتب احترافي لنظام Windows لإدارة المبيعات والمخزون والخزينة والأقساط وتعدد الفروع والشركات — يجمع بين سرعة الكاشير الأوفلاين، المزامنة التلقائية مع MySQL، الفاتورة الضريبية (ZATCA Phase-1 QR)، والطباعة الصامتة لـ 3 طابعات.
-            </p>
-
-            <div class="hero-cta">
-              <a class="btn btn-primary btn-lg" href="./demo/">
+      <!-- Interactive Module Cockpit -->
+      <section id="top" class="stage-section">
+        <div class="wrap">
+          <div class="stage-intro">
+            <div class="stage-intro-copy">
+              <h1 data-i18n="heroTitle">نظام المحاسبة ونقاط البيع الذي يستمر في البيع عند انقطاع الإنترنت</h1>
+              <p data-i18n="heroLead">
+                تطبيق سطح مكتب احترافي لنظام Windows يدير المبيعات والمخزون والخزينة والأقساط وتعدد الفروع والشركات، بمزامنة تلقائية مع MySQL وفاتورة ZATCA Phase-1 QR وطباعة صامتة لـ 3 طابعات.
+              </p>
+            </div>
+            <div class="stage-intro-actions">
+              <a class="btn btn-primary btn-lg" id="primary-demo-cta" href="./demo/" data-i18n="heroCta">
                 تشغيل الديمو التفاعلي الآن
               </a>
-              <a class="btn btn-secondary btn-lg" href="#screens">
-                استعراض الشاشات
-              </a>
-            </div>
-
-            <div class="demo-note">
-              <span><strong>بيئة تجربة حية في المتصفح:</strong> افتح التطبيق فوراً ببيانات تجريبية كاملة دون تثبيت.</span>
-              <span>كلمة المرور للديمو: <code class="pass-chip ltr">1234</code></span>
+              <div class="sandbox-key-pill">
+                <span data-i18n="sandboxLabel">كلمة مرور الديمو:</span>
+                <code class="mono">1234</code>
+              </div>
             </div>
           </div>
 
-          <div class="hero-stage">
-            <div class="window-chrome">
-              <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="ltr">Mo-ERP Desktop · Multi-Branch Analytics</span>
+          <div id="cockpit" class="cockpit" aria-label="مستعرض شاشات Mo-ERP التفاعلي" data-i18n-aria="cockpitAria">
+            <aside class="cockpit-rail">
+              <div>
+                <div class="rail-header">
+                  <span data-i18n="railTitle">وحدات Mo-ERP الحية</span>
+                  <span class="rail-counter mono" id="rail-counter">1 / 8</span>
+                </div>
+                <div class="module-list" role="tablist" aria-label="شاشات النظام" id="module-tablist"></div>
+              </div>
+
+              <div class="rail-footer">
+                <a class="btn btn-cypress" href="./demo/" data-i18n="railDemoBtn">
+                  افتح النسخة التفاعلية في المتصفح
+                </a>
+                <p class="rail-footer-note" data-i18n="railFooterNote">
+                  بيئة تجربة حية بالكامل على متصفحك بدون تثبيت — تضم بيانات أصناف وفواتير وفروع وتقارير جاهزة.
+                </p>
+              </div>
+            </aside>
+
+            <div class="cockpit-viewport" role="tabpanel" id="stage-panel" aria-live="polite">
+              <div class="viewport-bar">
+                <div class="viewport-title">
+                  <strong id="stage-title">لوحة التحكم التنفيذية ومقارنة الفروع</strong>
+                  <span id="stage-desc">مؤشرات المبيعات اليومية وصافي الربح ومقارنة فورية لكل فرع ومخزن مستقل.</span>
+                </div>
+                <div class="viewport-controls">
+                  <button type="button" class="icon-step-btn" id="prev-screen" aria-label="الشاشة السابقة">
+                    <svg class="flip-rtl" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <button type="button" class="icon-step-btn" id="next-screen" aria-label="الشاشة التالية">
+                    <svg class="flip-rtl" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="stage-zoom-btn" data-i18n="zoomBtn">
+                    تكبير الشاشة
+                  </button>
+                </div>
+              </div>
+
+              <div class="viewport-canvas">
+                <button
+                  type="button"
+                  class="stage-frame-btn"
+                  id="stage-frame-trigger"
+                  aria-label="تكبير معاينة الشاشة الحالية"
+                >
+                  <img
+                    id="stage-img"
+                    src="./screenshots/01-dashboard.png"
+                    alt="لوحة التحكم التنفيذية لنظام Mo-ERP ومقارنة الفروع"
+                    width="1440"
+                    height="900"
+                    fetchpriority="high"
+                  />
+                </button>
+
+                <div class="viewport-highlights">
+                  <div class="viewport-tags" id="stage-tags"></div>
+                  <span class="zoom-hint" data-i18n="zoomHint">اضغط على الشاشة للمعاينة بالحجم الكامل</span>
+                </div>
+              </div>
             </div>
-            <button
-              type="button"
-              class="shot-trigger"
-              data-lightbox-src="./screenshots/01-dashboard.png"
-              data-lightbox-title="لوحة التحكم التنفيذية ومقارنة الفروع"
-              aria-label="تكبير صورة لوحة التحكم التنفيذية"
-            >
-              <img
-                src="./screenshots/01-dashboard.png"
-                alt="لوحة التحكم التنفيذية لنظام Mo-ERP ومؤشرات المبيعات والفروع"
-                width="1440"
-                height="900"
-                fetchpriority="high"
-              />
-            </button>
+          </div>
+
+          <!-- Verified Metrics Ledger -->
+          <div class="ledger-band" aria-label="مؤشرات التحقق التقني" data-i18n-aria="metricsAria">
+            <div class="ledger-cell">
+              <strong class="tnum"><bdi class="mono">Offline-First</bdi></strong>
+              <b data-i18n="m1Title">كاشير لا يتوقف أبداً</b>
+              <span data-i18n="m1Sub">طابور مشفر AES-256-GCM ومزامنة FIFO تلقائية عبر sync_tx_log بدون تكرار.</span>
+            </div>
+            <div class="ledger-cell">
+              <strong class="tnum" data-i18n="m2Num">16 + 4 جداول</strong>
+              <b data-i18n="m2Title">توافق كامل مع سهل ERP</b>
+              <span data-i18n="m2Sub">توافق ثنائي الاتجاه مع 16 جدول MySQL + 4 جداول للأمان والتدقيق والمزامنة.</span>
+            </div>
+            <div class="ledger-cell">
+              <strong class="tnum" data-i18n="m3Num">3 طابعات صامتة</strong>
+              <b data-i18n="m3Title">طباعة فورية بدون نوافذ</b>
+              <span data-i18n="m3Sub">ربط مستقل لـ A4 وريسيت 80mm وملصقات الباركود مع كشف انقطاع Win32_Printer.</span>
+            </div>
+            <div class="ledger-cell">
+              <strong class="tnum"><bdi class="mono">77 / 77</bdi></strong>
+              <b data-i18n="m4Title">اختبارات آلية ناجحة</b>
+              <span data-i18n="m4Sub">تغطي تزامن MySQL حي، نجاة طابور الأوفلاين، وتطابق Rust + Tauri v2.</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <div class="wrap">
-        <div class="proof-strip" aria-label="أرقام ومؤشرات تقنية للنظام">
-          <div class="proof-item">
-            <strong class="tnum"><bdi class="ltr">Offline-First</bdi></strong>
-            <span>بيع وطباعة مستمرة مع طابور <bdi class="ltr">AES-256-GCM</bdi> ومزامنة تلقائية</span>
-          </div>
-          <div class="proof-item">
-            <strong class="tnum">16 + 4 جداول</strong>
-            <span>توافق كامل مع قاعدة بيانات سهل <bdi class="ltr">ERP</bdi> + جداول الأمان والمزامنة</span>
-          </div>
-          <div class="proof-item">
-            <strong class="tnum">3 طابعات صامتة</strong>
-            <span>ربط ذكي مستقل لـ <bdi class="ltr">A4</bdi> وريسيت <bdi class="ltr">80mm</bdi> وملصقات الباركود</span>
-          </div>
-          <div class="proof-item">
-            <strong class="tnum">77 / 77 اختبار</strong>
-            <span>اختبارات تزامن <bdi class="ltr">MySQL</bdi> حي وأوفلاين وتطابق <bdi class="ltr">Rust + Tauri v2</bdi></span>
-          </div>
-        </div>
-      </div>
-
-      <section id="strengths" class="block">
+      <!-- OPERATIONAL PROOF SPREADS -->
+      <section id="operations" class="content-section">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-heading">
             <div>
-              <h2>نقاط القوة المصممة لبيئة العمل الحقيقية</h2>
-              <p>
-                كل ميزة مبنية لحل مشكلة تشغيلية يومية في السوبرماركت والشركات متعددة الفروع، بدون تعقيد أو اعتماد قاتل على استقرار الشبكة.
+              <h2 data-i18n="opsHeading">مصمم لضغط الكاشير وتعدد الفروع في الواقع العملي</h2>
+              <p data-i18n="opsLead">
+                ثلاث قدرات تشغيلية أساسية تحل أكثر مشاكل المتاجر والسوبرماركت تكلفةً: استمرار البيع أوفلاين، استقلال مخزون وتحليلات كل فرع، والفوترة الضريبية والطباعة الفورية.
               </p>
             </div>
           </div>
 
-          <div class="pillars">
-            <article class="pillar-row">
-              <div class="pillar-copy">
-                <h3>نقطة بيع سريعة تعمل أوفلاين وتزامن تلقائياً</h3>
-                <p>
-                  عند انقطاع الإنترنت أو خادم MySQL، يستمر الكاشير في إصدار الفواتير والمرتجعات والطباعة الحرارية دون أي تعطيل، وتُرفع العمليات بالترتيب فور عودة الاتصال.
+          <div class="spreads">
+            <article class="spread">
+              <div class="spread-copy">
+                <h3 data-i18n="sp1Title">نقطة بيع فائقة السرعة ومزامنة ذكية ضد الانقطاع</h3>
+                <p data-i18n="sp1Desc">
+                  تعمل عدة نقاط بيع بالتوازي في نفس الفرع عبر معاملات MySQL ACID، وإذا انقطع الاتصال يستمر الكاشير في البيع والطباعة ويُعاد الرفع تلقائياً بالترتيب فور عودة الشبكة.
                 </p>
-                <ul class="pillar-points">
+                <ul class="proof-list">
                   <li>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                    <span>دعم قارئ الباركود، باركود الميزان الإلكتروني، الوحدات المتعددة، واختصارات لوحة المفاتيح (<bdi class="ltr">F2 / F9 / Ctrl+S</bdi>).</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="sp1p1">قارئ باركود، باركود الميزان الإلكتروني، وحدات متعددة، واختصارات F2 / F9 / Ctrl+S.</span>
                   </li>
                   <li>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                    <span>حماية ضد تكرار الفواتير عبر <bdi class="ltr">sync_tx_log (UNIQUE client_tx_id)</bdi> وعزل العمليات المتعارضة في لوحة المزامنة.</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="sp1p2">منع تكرار العمليات عبر UNIQUE client_tx_id وعزل أي عملية متعارضة دون تعطيل الطابور.</span>
                   </li>
                   <li>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                    <span>معاملات <bdi class="ltr">MySQL ACID (FOR UPDATE)</bdi> لضمان تعدد الكاشيرات المتزامن على نفس الفرع بأمان تام.</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="sp1p3">ربط أجهزة كاشير جديدة على الشبكة المحلية خلال 30 ثانية عبر رمز مشفّر وPIN من 6 أرقام.</span>
                   </li>
                 </ul>
               </div>
               <button
                 type="button"
-                class="shot-trigger"
-                data-lightbox-src="./screenshots/02-pos-invoice.png"
-                data-lightbox-title="شاشة نقطة البيع والفاتورة الذكية"
-                aria-label="تكبير صورة شاشة نقطة البيع"
+                class="shot-btn"
+                data-lightbox-index="1"
+                aria-label="تكبير شاشة نقطة البيع والفاتورة الذكية"
               >
                 <img
                   src="./screenshots/02-pos-invoice.png"
-                  alt="محرر الفواتير ونقطة البيع في Mo-ERP مع حساب الضريبة والباقي"
+                  alt="شاشة نقطة البيع والفاتورة الذكية في Mo-ERP"
                   width="1440"
                   height="900"
                   loading="lazy"
@@ -928,37 +1521,36 @@
               </button>
             </article>
 
-            <article class="pillar-row reverse">
-              <div class="pillar-copy">
-                <h3>تحليلات مستقلة لكل فرع و12 تقريراً مالياً فورياً</h3>
-                <p>
-                  مخزون مستقل تماماً لكل فرع، مع لوحة مقارنة موحدة للإدارة تتابع المبيعات وتكلفة البضاعة وصافي الربح والهوامش وأداء الكاشيرات لحظة بلحظة.
+            <article class="spread flip">
+              <div class="spread-copy">
+                <h3 data-i18n="sp2Title">مخزون مستقل لكل فرع و12 تقريراً مالياً وتحليلياً</h3>
+                <p data-i18n="sp2Desc">
+                  كل فرع يحتفظ بمخزونه وخزينته وصلاحياته بشكل مستقل تماماً، بينما تمنحك شاشة التقارير مقارنة جنباً إلى جنب للأرباح والهوامش والتكاليف وأداء كل كاشير.
                 </p>
-                <ul class="pillar-points">
+                <ul class="proof-list">
                   <li>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                    <span>مقارنة مباشرة بين الفروع: صافي المبيعات، التكلفة، الربح، هامش الربح، متوسط الفاتورة، وقيمة المخزون.</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="sp2p1">تحليل صافي المبيعات، تكلفة البضاعة المباعة، صافي الربح، هامش الربح، وقيمة المخزون لكل فرع.</span>
                   </li>
                   <li>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                    <span>صلاحيات فرع وخزينة صارمة في <bdi class="ltr">Main Process</bdi> تمنع أي مستخدم من الوصول لبيانات فرع غير مصرح له به.</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="sp2p2">صلاحيات فروع وخزائن صارمة داخل Main Process (allowedStoreIds / allowedCashboxIds).</span>
                   </li>
                   <li>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                    <span>تصدير فوري إلى <bdi class="ltr">Excel / CSV</bdi> مع تقارير الأرباح والخسائر والضريبة وكشف الحساب وجرد النواقص.</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="sp2p3">تحويلات مخزنية ذرية بين الفروع مع تصدير فوري للتقارير بصيغة Excel / CSV.</span>
                   </li>
                 </ul>
               </div>
               <button
                 type="button"
-                class="shot-trigger"
-                data-lightbox-src="./screenshots/04-branch-reports.png"
-                data-lightbox-title="تحليلات الفروع والتقارير المالية"
-                aria-label="تكبير صورة تحليلات الفروع والتقارير المالية"
+                class="shot-btn"
+                data-lightbox-index="3"
+                aria-label="تكبير شاشة تحليلات الفروع والتقارير"
               >
                 <img
                   src="./screenshots/04-branch-reports.png"
-                  alt="تقرير مقارنة أداء الفروع والتقارير المالية الـ 12 في Mo-ERP"
+                  alt="تقرير مقارنة أداء الفروع والتقارير المالية في Mo-ERP"
                   width="1440"
                   height="900"
                   loading="lazy"
@@ -966,37 +1558,36 @@
               </button>
             </article>
 
-            <article class="pillar-row">
-              <div class="pillar-copy">
-                <h3>فاتورة ضريبية ZATCA Phase-1 وطباعة صامتة ذكية</h3>
-                <p>
-                  إصدار فواتير ضريبية مبسطة وضريبية كاملة بتشفير <bdi class="ltr">TLV Base64 QR</bdi> مطابق بايت-ببايت مع تفقيط تلقائي بالعربية وتخطيط جاهز للطباعة على <bdi class="ltr">A4</bdi> أو ريسيت <bdi class="ltr">80mm</bdi>.
+            <article class="spread">
+              <div class="spread-copy">
+                <h3 data-i18n="sp3Title">فاتورة ZATCA Phase-1 QR وطباعة صامتة لـ 3 طابعات</h3>
+                <p data-i18n="sp3Desc">
+                  توليد رمز QR ضريبي مطابق بايت-ببايت (TLV Tags 1–5 Base64) مع تفقيط تلقائي بالعربية، وتوجيه صامت لكل مستند نحو طابعته المخصصة دون نافذة طباعة ويندوز.
                 </p>
-                <ul class="pillar-points">
+                <ul class="proof-list">
                   <li>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                    <span>ربط صامت تلقائي لـ 3 أدوار طابعات: فواتير <bdi class="ltr">A4</bdi>، ريسيت <bdi class="ltr">80mm</bdi>، وملصقات الباركود.</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="sp3p1">قوالب جاهزة لفواتير A4 وريسيت 80mm الحراري مع فاحص ومطابق داخلي لبيانات QR.</span>
                   </li>
                   <li>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                    <span>فحص حالة الطابعة عبر نظام ويندوز (<bdi class="ltr">Win32_Printer</bdi>) للتنبيه الفوري عند انفصالها أو إيقافها.</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="sp3p2">استوديو باركود مدمج (Code-128B / EAN-13 SVG) بـ 21 إعداداً لملصقات الأصناف.</span>
                   </li>
                   <li>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                    <span>استوديو باركود مدمج (<bdi class="ltr">Code-128B / EAN-13</bdi>) بـ 21 إعداداً لتخصيص ملصقات الأصناف.</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-i18n="sp3p3">ربط تلقائي عند أول طباعة واكتشاف فوري لحالة الطابعات المنفصلة عبر Win32_Printer.</span>
                   </li>
                 </ul>
               </div>
               <button
                 type="button"
-                class="shot-trigger"
-                data-lightbox-src="./screenshots/03-zatca-invoice-print.png"
-                data-lightbox-title="الفاتورة الضريبية المبسطة ورمز ZATCA Phase-1 QR"
-                aria-label="تكبير صورة الفاتورة الضريبية المبسطة"
+                class="shot-btn"
+                data-lightbox-index="2"
+                aria-label="تكبير معاينة الفاتورة الضريبية ZATCA"
               >
                 <img
                   src="./screenshots/03-zatca-invoice-print.png"
-                  alt="معاينة طباعة فاتورة ضريبية مبسطة مع رمز ZATCA QR والتفقيط"
+                  alt="معاينة الفاتورة الضريبية المبسطة ورمز ZATCA QR في Mo-ERP"
                   width="1440"
                   height="900"
                   loading="lazy"
@@ -1007,180 +1598,183 @@
         </div>
       </section>
 
-      <section id="screens" class="block">
+      <!-- ARCHITECTURE & SECURITY BLUEPRINT (Cypress Panel) -->
+      <section id="architecture" class="content-section">
         <div class="wrap">
-          <div class="section-head">
-            <div>
-              <h2>جولة في باقي شاشات النظام</h2>
-              <p>اضغط على أي شاشة لتكبيرها ومشاهدة التفاصيل الكاملة للواجهة العربية المصممة بمعيار تباين WCAG AA.</p>
+          <div class="blueprint-sheet">
+            <div class="blueprint-head">
+              <div>
+                <h2 data-i18n="archHeading">المعمارية الهندسية، الأمان، ونظام التراخيص</h2>
+                <p data-i18n="archLead">
+                  بنية سطح مكتب معزولة تفصل تماماً بين واجهة العرض وبين طبقة التشفير وقاعدة البيانات والطباعة، مع تطبيق تراخيص مستقل مبني بـ Rust + Tauri v2.
+                </p>
+              </div>
+              <a class="btn btn-cypress" href="./demo/" data-i18n="archCta">اختبر النظام في الديمو</a>
             </div>
-            <a class="btn btn-primary" href="./demo/">افتح النسخة التفاعلية</a>
-          </div>
 
-          <div class="gallery-grid">
-            <figure class="gallery-item">
-              <button
-                type="button"
-                class="shot-trigger"
-                data-lightbox-src="./screenshots/05-inventory-items.png"
-                data-lightbox-title="إدارة المخزون متعدد المخازن والوحدات"
-                aria-label="تكبير شاشة إدارة المخزون"
-              >
-                <img
-                  src="./screenshots/05-inventory-items.png"
-                  alt="شاشة الأصناف والمخزون متعدد المستودعات و4 شرائح أسعار"
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                />
-              </button>
-              <figcaption>
-                <strong>المخزون متعدد المستودعات والوحدات</strong>
-                <span>متوسط تكلفة مرجح، 4 شرائح تسعير، حد إعادة الطلب، تتبع السيريال والصلاحية، وتحويلات بين المخازن.</span>
-              </figcaption>
-            </figure>
+            <div class="blueprint-grid">
+              <div class="spec-entry">
+                <span class="spec-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="a1Title">عزل كامل وعدم تسريب أي أسرار للواجهة</h3>
+                  <p data-i18n="a1Desc">واجهة React 19 تعمل داخل Electron Sandbox مع contextIsolation وCSP صارم وPreload مُطبّع؛ تبقى كلمات مرور MySQL وشهادات TLS حصراً في Main Process.</p>
+                </div>
+              </div>
 
-            <figure class="gallery-item">
-              <button
-                type="button"
-                class="shot-trigger"
-                data-lightbox-src="./screenshots/06-treasury-cheques.png"
-                data-lightbox-title="الخزينة والبنوك وعمولات مدى وفيزا والشيكات"
-                aria-label="تكبير شاشة الخزينة والبنوك"
-              >
-                <img
-                  src="./screenshots/06-treasury-cheques.png"
-                  alt="شاشة الخزينة والبنوك والشيكات وسندات القبض والصرف"
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                />
-              </button>
-              <figcaption>
-                <strong>الخزينة والبنوك وبوابات الدفع والشيكات</strong>
-                <span>سندات قبض وصرف وتحويلات، خصم عمولات مدى/فيزا تلقائياً، متابعة الشيكات التجارية، وقيود يومية سريعة.</span>
-              </figcaption>
-            </figure>
+              <div class="spec-entry">
+                <span class="spec-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="a2Title">خزنة تشفير Windows DPAPI + AES-256-GCM</h3>
+                  <p data-i18n="a2Desc">تُغلّف مفاتيح التشفير الرئيسية عبر Windows DPAPI لحماية ملفات الشركات المحلية وطابور البيع الأوفلاين وبيانات الاتصال السحابية على القرص.</p>
+                </div>
+              </div>
 
-            <figure class="gallery-item">
-              <button
-                type="button"
-                class="shot-trigger"
-                data-lightbox-src="./screenshots/07-settings-mysql.png"
-                data-lightbox-title="إعدادات الشركة وربط MySQL المحلي والشبكي والسحابي"
-                aria-label="تكبير شاشة إعدادات الشركة وMySQL"
-              >
-                <img
-                  src="./screenshots/07-settings-mysql.png"
-                  alt="شاشة إعدادات الهوية الضريبية والترقية إلى MySQL والنسخ الاحتياطي"
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                />
-              </button>
-              <figcaption>
-                <strong>ملفات شركات متعددة وربط MySQL السحابي والمحلي</strong>
-                <span>ترقية بضغطة زر من الخزنة المحلية إلى MySQL، ربط أجهزة الشبكة خلال 30 ثانية، و14 نسخة احتياطية مشفرة.</span>
-              </figcaption>
-            </figure>
+              <div class="spec-entry">
+                <span class="spec-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="a3Title">مصادقة scrypt وحماية ضد التخمين</h3>
+                  <p data-i18n="a3Desc">تجزئة كلمات المرور بخوارزمية scrypt مع مقارنة timingSafeEqual وقفل تلقائي بعد 5 محاولات خاطئة لمدة 15 دقيقة، واستعلامات SQL مؤمّنة 100% بالمعاملات.</p>
+                </div>
+              </div>
 
-            <figure class="gallery-item">
-              <button
-                type="button"
-                class="shot-trigger"
-                data-lightbox-src="./screenshots/08-login-multicompany.png"
-                data-lightbox-title="شاشة تسجيل الدخول متعددة الشركات والصلاحيات"
-                aria-label="تكبير شاشة تسجيل الدخول"
-              >
-                <img
-                  src="./screenshots/08-login-multicompany.png"
-                  alt="شاشة تسجيل الدخول الآمنة متعددة الشركات في Mo-ERP"
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                />
-              </button>
-              <figcaption>
-                <strong>تسجيل دخول آمن وتبديل فوري بين الشركات</strong>
-                <span>عزل تام لبيانات كل شركة، حماية برقم سري رئيسي لمحطة العمل، وقفل تلقائي ضد محاولات التخمين.</span>
-              </figcaption>
-            </figure>
+              <div class="spec-entry">
+                <span class="spec-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="a4Title">تراخيص Ed25519 أوفلاين + Rust / Tauri v2 Studio</h3>
+                  <p data-i18n="a4Desc">تراخيص مرتبطة ببصمة الجهاز تعمل 100% بدون خادم مع كشف تلاعب الوقت وفترة سماح للقراءة فقط، يصدرها تطبيق المالك المستقل المبني بـ Rust + Tauri v2.</p>
+                </div>
+              </div>
+
+              <div class="spec-entry">
+                <span class="spec-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="a5Title">نسخ احتياطي دوّار (14 نسخة مشفّرة SHA-256)</h3>
+                  <p data-i18n="a5Desc">نسخ تلقائية مشفّرة عند الإغلاق وبشكل دوري وقبل أي استعادة أو ترحيل بيانات، مع تحقق سلامة SHA-256 ودعم مسار نسخ ثانوي على فلاشة أو مجلد سحابي.</p>
+                </div>
+              </div>
+
+              <div class="spec-entry">
+                <span class="spec-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="a6Title">الانتقال بضغطة زر: محلي ← شبكة LAN ← سحابة TLS</h3>
+                  <p data-i18n="a6Desc">ابدأ فوراً على خزنة محلية مشفّرة بدون تثبيت خادم، ومع توسع الفروع رقّ قاعدة البيانات بضغطة زر إلى MySQL محلي أو سحابي مشفّر بـ TLS 1.2+.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="architecture" class="block">
+      <!-- TECHNICAL & MODULE MATRIX -->
+      <section id="comparison" class="content-section">
         <div class="wrap">
-          <div class="spec-panel">
-            <h2>الهندسة المعمارية والأمان ونظام التراخيص</h2>
-            <p class="spec-intro">
-              صُمم Mo-ERP بمعمارية معزولة تفصل تماماً بين واجهة العرض وبين طبقة البيانات والتشفير في نظام ويندوز، مع أداة مستقلة لإصدار التراخيص مبنية بـ <bdi class="ltr">Rust + Tauri v2</bdi>.
-            </p>
-            <dl class="spec-list">
-              <div class="spec-row">
-                <dt>تشفير مزدوج للبيانات والاعتمادات</dt>
-                <dd>
-                  عزل تام لكلمات مرور MySQL وشهادات TLS داخل <bdi class="ltr">Main Process</bdi> مع حفظ المفاتيح عبر <bdi class="ltr">Windows DPAPI + AES-256-GCM</bdi>، ومنع تسرب أي أسرار إلى الواجهة.
-                </dd>
-              </div>
-              <div class="spec-row">
-                <dt>حماية المصادقة وسجل التدقيق</dt>
-                <dd>
-                  تجزئة كلمات المرور بـ <bdi class="ltr">scrypt + timingSafeEqual</bdi>، قفل تلقائي بعد 5 محاولات خاطئة لمدة 15 دقيقة، واستعلامات SQL مؤمّنة 100% ضد الحقن.
-                </dd>
-              </div>
-              <div class="spec-row">
-                <dt>تراخيص أوفلاين بتوقيع Ed25519 + License Studio</dt>
-                <dd>
-                  تراخيص مرتبطة ببصمة الجهاز تعمل 100% بدون خادم مع كشف التلاعب بالتاريخ ووضع سماح للقراءة فقط، وتطبيق مستقل للمالك مبني بـ <bdi class="ltr">Rust + Tauri v2</bdi>.
-                </dd>
-              </div>
-              <div class="spec-row">
-                <dt>نسخ احتياطي دوّار (14 نسخة مشفرة)</dt>
-                <dd>
-                  نسخ تلقائية مشفرة ومحققّة بـ <bdi class="ltr">SHA-256</bdi> عند الإغلاق وبشكل دوري وقبل أي استعادة أو ترحيل بيانات، مع إمكانية حفظ نسخة ثانوية على فلاشة أو مجلد سحابي.
-                </dd>
-              </div>
-            </dl>
+          <div class="section-heading">
+            <div>
+              <h2 data-i18n="tblHeading">ملخص التقنيات والمنظومة</h2>
+              <p data-i18n="tblLead">نظرة مركزة على الطبقات التقنية، حالة الاختبارات، وما يشمله الديمو الأونلاين مقابل نسخة سطح المكتب الكاملة.</p>
+            </div>
           </div>
-        </div>
-      </section>
 
-      <section class="wrap">
-        <div class="cta-banner">
-          <div>
-            <h2>جاهز لتجربة Mo-ERP بنفسك؟</h2>
-            <p>
-              افتح النسخة التفاعلية الآن في المتصفح وجرّب شاشات الكاشير والفواتير والمخزون والتقارير والطباعة ببيانات واقعية (كلمة المرور: <code class="pass-chip ltr">1234</code>).
-            </p>
+          <div class="comparison-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thLayer">الطبقة</th>
+                  <th data-i18n="thTech">التقنيات والمعايير</th>
+                  <th data-i18n="thScope">النطاق والتحقق</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="r1c1">تطبيق سطح المكتب</td>
+                  <td><bdi class="ltr">Electron 45 (Sandbox) · Windows DPAPI · NSIS Installer</bdi></td>
+                  <td data-i18n="r1c3">نسخة Windows x64 بأيقونة أصلية (32-bit DIB ICO) وبوابات Smoke Test محقّقة.</td>
+                </tr>
+                <tr>
+                  <td data-i18n="r2c1">واجهة المستخدم</td>
+                  <td><bdi class="ltr">React 19 · TypeScript 5.7 Strict · Tailwind CSS v4 · Vite 8</bdi></td>
+                  <td data-i18n="r2c3">صفر أخطاء TypeScript، تباين WCAG AA، تدقيق واجهات 0 ملاحظات عبر 10 شاشات.</td>
+                </tr>
+                <tr>
+                  <td data-i18n="r3c1">قواعد البيانات والمزامنة</td>
+                  <td><bdi class="ltr">mysql2/promise (MySQL 5.7/8.0 + TLS 1.2+) · AES-256-GCM Vault &amp; Outbox</bdi></td>
+                  <td data-i18n="r3c3">16 جدول سهل ERP + 4 جداول أمان ومزامنة، معاملات ACID FOR UPDATE.</td>
+                </tr>
+                <tr>
+                  <td data-i18n="r4c1">الفوترة والأجهزة</td>
+                  <td><bdi class="ltr">ZATCA Phase-1 TLV QR · Code-128B / EAN-13 SVG · Win32_Printer</bdi></td>
+                  <td data-i18n="r4c3">طباعة صامتة لـ A4 و80mm والباركود، وقراءة باركود الميزان الإلكتروني.</td>
+                </tr>
+                <tr>
+                  <td data-i18n="r5c1">تطبيق التراخيص</td>
+                  <td><bdi class="ltr">Rust + Tauri v2 · Ed25519 Offline Keys · Win32 Machine ID</bdi></td>
+                  <td data-i18n="r5c3">اختبارات تطابق تشفيري آلية بين ثنائي Rust ومحرك Mo-ERP في Electron.</td>
+                </tr>
+                <tr>
+                  <td data-i18n="r6c1">الديمو الأونلاين الحالي</td>
+                  <td><bdi class="ltr">Browser Sandbox (localStorage) · Password 1234</bdi></td>
+                  <td data-i18n="r6c3">يعمل مباشرة على GitHub Pages بدون تثبيت؛ الكود الأصلي ونسخة .exe محفوظان في الريبو الخاص.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <div class="nav-actions">
-            <a class="btn btn-primary btn-lg" href="./demo/">فتح الديمو التفاعلي</a>
-            <a
-              class="btn btn-secondary btn-lg"
-              href="https://github.com/Mohamedredaaa/mo-erp-showcase"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              صفحة المشروع على GitHub
-            </a>
+
+          <!-- FINAL CTA BANNER -->
+          <div class="launch-banner">
+            <div>
+              <h2 data-i18n="ctaTitle">جرّب Mo-ERP بنفسك الآن في المتصفح</h2>
+              <p data-i18n="ctaDesc">
+                سجّل الدخول بكلمة المرور 1234 وجرّب إنشاء فاتورة مبيعات، استعراض QR الضريبي، مقارنة الفروع، وإدارة الخزينة والأصناف مباشرة دون أي تثبيت.
+              </p>
+            </div>
+            <div class="stage-intro-actions">
+              <a class="btn btn-primary btn-lg" href="./demo/" data-i18n="ctaPrimary">فتح الديمو التفاعلي</a>
+              <a
+                class="btn btn-secondary btn-lg"
+                href="https://github.com/Mohamedredaaa/mo-erp-showcase"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="ctaRepo"
+              >
+                صفحة المشروع على GitHub
+              </a>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <footer>
+    <footer class="site-footer">
       <div class="wrap footer-inner">
-        <span><strong>Mo-ERP</strong> — نظام محاسبة ومخزون ونقاط بيع لسطح المكتب (معرض الأعمال)</span>
-        <span>تطوير <a href="https://github.com/Mohamedredaaa" target="_blank" rel="noopener noreferrer"><strong>Mohamed Reda</strong></a></span>
+        <span data-i18n="footerCopy">Mo-ERP — معرض الأعمال الرسمي والديمو التفاعلي (تطوير محمد رضا).</span>
+        <div class="footer-links">
+          <a href="./demo/" data-i18n="footerDemo">الديمو الحي</a>
+          <a href="https://github.com/Mohamedredaaa/mo-erp-showcase" target="_blank" rel="noopener noreferrer">GitHub Showcase</a>
+          <a href="https://github.com/Mohamedredaaa" target="_blank" rel="noopener noreferrer" class="ltr">@Mohamedredaaa</a>
+        </div>
       </div>
     </footer>
 
+    <!-- Native Top-Layer Lightbox Dialog (Modern Web Guidance) -->
     <dialog id="shot-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
       <div class="lightbox-head">
         <h1 id="lightbox-title">معاينة الشاشة</h1>
         <form method="dialog">
-          <button type="submit" class="lightbox-close" autofocus>إغلاق (Esc)</button>
+          <button type="submit" class="lightbox-close" id="lightbox-close-btn" autofocus data-i18n="closeBtn">
+            إغلاق (Esc)
+          </button>
         </form>
       </div>
       <div class="lightbox-body">
@@ -1189,19 +1783,458 @@
     </dialog>
 
     <script>
+      const MODULES = [
+        {
+          id: "dashboard",
+          src: "./screenshots/01-dashboard.png",
+          icon: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+          ar: {
+            nav: "لوحة التحكم",
+            sub: "مؤشرات الفروع والربحية",
+            title: "لوحة التحكم التنفيذية ومقارنة الفروع",
+            desc: "ملخص فوري لمبيعات اليوم، صافي ربح الشهر، النقدية بالخزائن والبنوك، وأداء كل فرع ومخزن مستقل.",
+            tags: ["مقارنة الفروع الفورية", "منحنى المبيعات لـ 7 أيام", "إجراءات سريعة للكاشير"],
+          },
+          en: {
+            nav: "Dashboard",
+            sub: "Branch KPIs & Profit",
+            title: "Executive Multi-Branch Dashboard",
+            desc: "Real-time daily sales, monthly net profit, treasury balances, and independent branch performance comparison.",
+            tags: ["Live Branch Comparison", "7-Day Sales Velocity", "Quick Cashier Actions"],
+          },
+        },
+        {
+          id: "pos",
+          src: "./screenshots/02-pos-invoice.png",
+          icon: '<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5M8 17h3"/>',
+          ar: {
+            nav: "نقطة البيع والفواتير",
+            sub: "باركود وميزان واختصارات",
+            title: "محرر الفواتير ونقطة البيع الذكية (POS)",
+            desc: "بحث فوري بالباركود والميزان الإلكتروني، شرائح تسعير متعددة، دفع جزئي وحساب الباقي، واختصارات F2 وCtrl+S.",
+            tags: ["باركود وميزان إلكتروني", "ضريبة 15% تلقائية", "استمرار البيع أوفلاين"],
+          },
+          en: {
+            nav: "Smart POS",
+            sub: "Barcode, Scale & Shortcuts",
+            title: "Smart POS & Invoice Editor",
+            desc: "Instant barcode and weighing-scale scanning, multi-unit price tiers, split payment & change calculation, and F2/Ctrl+S shortcuts.",
+            tags: ["Barcode & Scale Parser", "Auto 15% VAT", "Offline Queue Ready"],
+          },
+        },
+        {
+          id: "zatca",
+          src: "./screenshots/03-zatca-invoice-print.png",
+          icon: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>',
+          ar: {
+            nav: "فاتورة ZATCA QR",
+            sub: "طباعة A4 وريسيت 80mm",
+            title: "الفاتورة الضريبية المبسطة ورمز ZATCA Phase-1 QR",
+            desc: "توليد رمز QR بتشفير TLV Base64 مطابق بايت-ببايت مع التفقيط العربي وتبديل فوري بين طباعة A4 وريسيت 80mm.",
+            tags: ["TLV Tags 1–5 Base64", "تفقيط عربي تلقائي", "طباعة صامتة ذكية"],
+          },
+          en: {
+            nav: "ZATCA QR Invoice",
+            sub: "A4 & 80mm Thermal Print",
+            title: "ZATCA Phase-1 Tax Invoice & QR Engine",
+            desc: "Byte-for-byte TLV Base64 QR generation (Tags 1–5), Arabic amount-in-words, and instant A4 or 80mm thermal receipt layouts.",
+            tags: ["TLV Tags 1–5 Base64", "Arabic Tafqeet", "Silent 3-Role Printing"],
+          },
+        },
+        {
+          id: "reports",
+          src: "./screenshots/04-branch-reports.png",
+          icon: '<path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-7"/>',
+          ar: {
+            nav: "تحليلات الفروع",
+            sub: "12 تقريراً مالياً ومحاسبياً",
+            title: "مقارنة أداء الفروع و12 تقريراً مالياً",
+            desc: "مقارنة شاملة لصافي المبيعات والتكلفة والربح والهامش وأداء الكاشيرات لكل فرع مع تصدير فوري إلى Excel/CSV.",
+            tags: ["ربحية كل فرع مستقلة", "أداء الكاشير والمبيعات", "تصدير Excel / CSV"],
+          },
+          en: {
+            nav: "Branch Analytics",
+            sub: "12 Financial Reports",
+            title: "Multi-Branch Analytics & 12 Financial Reports",
+            desc: "Side-by-side branch comparison of net sales, COGS, net profit, margins, and cashier totals with one-click Excel/CSV export.",
+            tags: ["Per-Branch P&L", "Cashier Breakdown", "Excel / CSV Export"],
+          },
+        },
+        {
+          id: "inventory",
+          src: "./screenshots/05-inventory-items.png",
+          icon: '<path d="M12 2 3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/>',
+          ar: {
+            nav: "المخزون والأصناف",
+            sub: "متعدد المخازن والوحدات",
+            title: "إدارة المخزون متعدد المستودعات واستوديو الباركود",
+            desc: "أرصدة مستقلة لكل مخزن، متوسط تكلفة مرجح، 4 شرائح تسعير، حد إعادة الطلب، وطباعة ملصقات Code-128B / EAN-13.",
+            tags: ["أرصدة مستقلة لكل فرع", "4 شرائح أسعار ووحدات", "استوديو باركود مدمج"],
+          },
+          en: {
+            nav: "Inventory & Items",
+            sub: "Multi-Warehouse & Units",
+            title: "Multi-Warehouse Inventory & Barcode Studio",
+            desc: "Independent per-branch stock ledgers, weighted average cost, 4 price tiers, reorder alerts, and Code-128B / EAN-13 labels.",
+            tags: ["Independent Branch Stock", "4 Price Tiers & Units", "Built-in Barcode Studio"],
+          },
+        },
+        {
+          id: "treasury",
+          src: "./screenshots/06-treasury-cheques.png",
+          icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+          ar: {
+            nav: "الخزينة والبنوك",
+            sub: "مدى وفيزا والشيكات",
+            title: "الخزائن والحسابات البنكية والشيكات التجارية",
+            desc: "سندات قبض وصرف وتحويلات بين الخزائن، حساب تلقائي لعمولات مدى/فيزا، متابعة الشيكات، وقيود يومية سريعة.",
+            tags: ["خصم عمولات مدى/فيزا", "متابعة الشيكات التجارية", "سندات وتحويلات فورية"],
+          },
+          en: {
+            nav: "Treasury & Banks",
+            sub: "Gateways & Cheques",
+            title: "Treasury, Banks, Payment Gateways & Cheques",
+            desc: "Receipts, disbursements, internal transfers, automatic Mada/Visa fee deduction, commercial cheques, and fast batch entries.",
+            tags: ["Auto Mada/Visa Fees", "Commercial Cheques", "Multi-Cashbox Transfers"],
+          },
+        },
+        {
+          id: "settings",
+          src: "./screenshots/07-settings-mysql.png",
+          icon: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+          ar: {
+            nav: "الإعدادات وMySQL",
+            sub: "تعدد الشركات والنسخ الاحتياطي",
+            title: "هوية الشركة، الضريبة، وربط MySQL السحابي والمحلي",
+            desc: "إدارة عدة شركات معزولة، ترقية بضغطة زر من الخزنة المحلية إلى MySQL، استيراد قواعد سهل، و14 نسخة احتياطية مشفّرة.",
+            tags: ["ترقية محلي ← MySQL", "تشفير TLS 1.2+ السحابي", "14 نسخة احتياطية SHA-256"],
+          },
+          en: {
+            nav: "Settings & MySQL",
+            sub: "Multi-Company & Backups",
+            title: "Company Identity, VAT & Cloud/LAN MySQL",
+            desc: "Manage isolated company profiles, 1-click Local-to-MySQL promotion, Sahl 16-table import, and 14-copy rolling encrypted backups.",
+            tags: ["1-Click Local → MySQL", "TLS 1.2+ Cloud Sync", "14-Copy SHA-256 Backups"],
+          },
+        },
+        {
+          id: "login",
+          src: "./screenshots/08-login-multicompany.png",
+          icon: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+          ar: {
+            nav: "الدخول وتعدد الشركات",
+            sub: "صلاحيات وعزل كامل",
+            title: "شاشة الدخول الآمنة وتبديل الشركات والصلاحيات",
+            desc: "تبديل فوري بين ملفات الشركات، مصادقة scrypt مع قفل ضد محاولات التخمين، وحماية برقم سري رئيسي لمحطة العمل.",
+            tags: ["مصادقة scrypt الآمنة", "عزل كامل لكل شركة", "صلاحيات مدير/محاسب/كاشير"],
+          },
+          en: {
+            nav: "Multi-Company Login",
+            sub: "RBAC & Isolated Profiles",
+            title: "Secure Multi-Company Login & Role Isolation",
+            desc: "Instant company profile switching, scrypt authentication with 5-attempt lockout, and Workstation Master PIN protection.",
+            tags: ["scrypt + Lockout Defense", "Isolated Company Profiles", "Admin / Accountant / Cashier"],
+          },
+        },
+      ];
+
+      const COPY = {
+        ar: {
+          pageTitle: "Mo-ERP — نظام محاسبة ونقاط بيع ومخزون متعدد الفروع لسطح المكتب",
+          skip: "انتقال إلى المحتوى الرئيسي",
+          brandSub: "محاسبة ومخزون ونقاط بيع متعددة الفروع",
+          navAria: "التنقل الرئيسي",
+          navScreens: "مقصورة الشاشات",
+          navOps: "التشغيل اليومي",
+          navArch: "المعمارية والأمان",
+          navSpecs: "المواصفات الفنية",
+          navDemo: "جرّب الديمو الحي",
+          heroTitle: "نظام المحاسبة ونقاط البيع الذي يستمر في البيع عند انقطاع الإنترنت",
+          heroLead: "تطبيق سطح مكتب احترافي لنظام Windows يدير المبيعات والمخزون والخزينة والأقساط وتعدد الفروع والشركات، بمزامنة تلقائية مع MySQL وفاتورة ZATCA Phase-1 QR وطباعة صامتة لـ 3 طابعات.",
+          heroCta: "تشغيل الديمو التفاعلي الآن",
+          sandboxLabel: "كلمة مرور الديمو:",
+          cockpitAria: "مستعرض شاشات Mo-ERP التفاعلي",
+          railTitle: "وحدات Mo-ERP الحية",
+          railDemoBtn: "افتح النسخة التفاعلية في المتصفح",
+          railFooterNote: "بيئة تجربة حية بالكامل على متصفحك بدون تثبيت — تضم بيانات أصناف وفواتير وفروع وتقارير جاهزة.",
+          zoomBtn: "تكبير الشاشة",
+          zoomHint: "اضغط على الشاشة للمعاينة بالحجم الكامل",
+          metricsAria: "مؤشرات التحقق التقني",
+          m1Title: "كاشير لا يتوقف أبداً",
+          m1Sub: "طابور مشفر AES-256-GCM ومزامنة FIFO تلقائية عبر sync_tx_log بدون تكرار.",
+          m2Num: "16 + 4 جداول",
+          m2Title: "توافق كامل مع سهل ERP",
+          m2Sub: "توافق ثنائي الاتجاه مع 16 جدول MySQL + 4 جداول للأمان والتدقيق والمزامنة.",
+          m3Num: "3 طابعات صامتة",
+          m3Title: "طباعة فورية بدون نوافذ",
+          m3Sub: "ربط مستقل لـ A4 وريسيت 80mm وملصقات الباركود مع كشف انقطاع Win32_Printer.",
+          m4Title: "اختبارات آلية ناجحة",
+          m4Sub: "تغطي تزامن MySQL حي، نجاة طابور الأوفلاين، وتطابق Rust + Tauri v2.",
+          opsHeading: "مصمم لضغط الكاشير وتعدد الفروع في الواقع العملي",
+          opsLead: "ثلاث قدرات تشغيلية أساسية تحل أكثر مشاكل المتاجر والسوبرماركت تكلفةً: استمرار البيع أوفلاين، استقلال مخزون وتحليلات كل فرع، والفوترة الضريبية والطباعة الفورية.",
+          sp1Title: "نقطة بيع فائقة السرعة ومزامنة ذكية ضد الانقطاع",
+          sp1Desc: "تعمل عدة نقاط بيع بالتوازي في نفس الفرع عبر معاملات MySQL ACID، وإذا انقطع الاتصال يستمر الكاشير في البيع والطباعة ويُعاد الرفع تلقائياً بالترتيب فور عودة الشبكة.",
+          sp1p1: "قارئ باركود، باركود الميزان الإلكتروني، وحدات متعددة، واختصارات F2 / F9 / Ctrl+S.",
+          sp1p2: "منع تكرار العمليات عبر UNIQUE client_tx_id وعزل أي عملية متعارضة دون تعطيل الطابور.",
+          sp1p3: "ربط أجهزة كاشير جديدة على الشبكة المحلية خلال 30 ثانية عبر رمز مشفّر وPIN من 6 أرقام.",
+          sp2Title: "مخزون مستقل لكل فرع و12 تقريراً مالياً وتحليلياً",
+          sp2Desc: "كل فرع يحتفظ بمخزونه وخزينته وصلاحياته بشكل مستقل تماماً، بينما تمنحك شاشة التقارير مقارنة جنباً إلى جنب للأرباح والهوامش والتكاليف وأداء كل كاشير.",
+          sp2p1: "تحليل صافي المبيعات، تكلفة البضاعة المباعة، صافي الربح، هامش الربح، وقيمة المخزون لكل فرع.",
+          sp2p2: "صلاحيات فروع وخزائن صارمة داخل Main Process (allowedStoreIds / allowedCashboxIds).",
+          sp2p3: "تحويلات مخزنية ذرية بين الفروع مع تصدير فوري للتقارير بصيغة Excel / CSV.",
+          sp3Title: "فاتورة ZATCA Phase-1 QR وطباعة صامتة لـ 3 طابعات",
+          sp3Desc: "توليد رمز QR ضريبي مطابق بايت-ببايت (TLV Tags 1–5 Base64) مع تفقيط تلقائي بالعربية، وتوجيه صامت لكل مستند نحو طابعته المخصصة دون نافذة طباعة ويندوز.",
+          sp3p1: "قوالب جاهزة لفواتير A4 وريسيت 80mm الحراري مع فاحص ومطابق داخلي لبيانات QR.",
+          sp3p2: "استوديو باركود مدمج (Code-128B / EAN-13 SVG) بـ 21 إعداداً لملصقات الأصناف.",
+          sp3p3: "ربط تلقائي عند أول طباعة واكتشاف فوري لحالة الطابعات المنفصلة عبر Win32_Printer.",
+          archHeading: "المعمارية الهندسية، الأمان، ونظام التراخيص",
+          archLead: "بنية سطح مكتب معزولة تفصل تماماً بين واجهة العرض وبين طبقة التشفير وقاعدة البيانات والطباعة، مع تطبيق تراخيص مستقل مبني بـ Rust + Tauri v2.",
+          archCta: "اختبر النظام في الديمو",
+          a1Title: "عزل كامل وعدم تسريب أي أسرار للواجهة",
+          a1Desc: "واجهة React 19 تعمل داخل Electron Sandbox مع contextIsolation وCSP صارم وPreload مُطبّع؛ تبقى كلمات مرور MySQL وشهادات TLS حصراً في Main Process.",
+          a2Title: "خزنة تشفير Windows DPAPI + AES-256-GCM",
+          a2Desc: "تُغلّف مفاتيح التشفير الرئيسية عبر Windows DPAPI لحماية ملفات الشركات المحلية وطابور البيع الأوفلاين وبيانات الاتصال السحابية على القرص.",
+          a3Title: "مصادقة scrypt وحماية ضد التخمين",
+          a3Desc: "تجزئة كلمات المرور بخوارزمية scrypt مع مقارنة timingSafeEqual وقفل تلقائي بعد 5 محاولات خاطئة لمدة 15 دقيقة، واستعلامات SQL مؤمّنة 100% بالمعاملات.",
+          a4Title: "تراخيص Ed25519 أوفلاين + Rust / Tauri v2 Studio",
+          a4Desc: "تراخيص مرتبطة ببصمة الجهاز تعمل 100% بدون خادم مع كشف تلاعب الوقت وفترة سماح للقراءة فقط، يصدرها تطبيق المالك المستقل المبني بـ Rust + Tauri v2.",
+          a5Title: "نسخ احتياطي دوّار (14 نسخة مشفّرة SHA-256)",
+          a5Desc: "نسخ تلقائية مشفّرة عند الإغلاق وبشكل دوري وقبل أي استعادة أو ترحيل بيانات، مع تحقق سلامة SHA-256 ودعم مسار نسخ ثانوي على فلاشة أو مجلد سحابي.",
+          a6Title: "الانتقال بضغطة زر: محلي ← شبكة LAN ← سحابة TLS",
+          a6Desc: "ابدأ فوراً على خزنة محلية مشفّرة بدون تثبيت خادم، ومع توسع الفروع رقّ قاعدة البيانات بضغطة زر إلى MySQL محلي أو سحابي مشفّر بـ TLS 1.2+.",
+          tblHeading: "ملخص التقنيات والمنظومة",
+          tblLead: "نظرة مركزة على الطبقات التقنية، حالة الاختبارات، وما يشمله الديمو الأونلاين مقابل نسخة سطح المكتب الكاملة.",
+          thLayer: "الطبقة",
+          thTech: "التقنيات والمعايير",
+          thScope: "النطاق والتحقق",
+          r1c1: "تطبيق سطح المكتب",
+          r1c3: "نسخة Windows x64 بأيقونة أصلية (32-bit DIB ICO) وبوابات Smoke Test محقّقة.",
+          r2c1: "واجهة المستخدم",
+          r2c3: "صفر أخطاء TypeScript، تباين WCAG AA، تدقيق واجهات 0 ملاحظات عبر 10 شاشات.",
+          r3c1: "قواعد البيانات والمزامنة",
+          r3c3: "16 جدول سهل ERP + 4 جداول أمان ومزامنة، معاملات ACID FOR UPDATE.",
+          r4c1: "الفوترة والأجهزة",
+          r4c3: "طباعة صامتة لـ A4 و80mm والباركود، وقراءة باركود الميزان الإلكتروني.",
+          r5c1: "تطبيق التراخيص",
+          r5c3: "اختبارات تطابق تشفيري آلية بين ثنائي Rust ومحرك Mo-ERP في Electron.",
+          r6c1: "الديمو الأونلاين الحالي",
+          r6c3: "يعمل مباشرة على GitHub Pages بدون تثبيت؛ الكود الأصلي ونسخة .exe محفوظان في الريبو الخاص.",
+          ctaTitle: "جرّب Mo-ERP بنفسك الآن في المتصفح",
+          ctaDesc: "سجّل الدخول بكلمة المرور 1234 وجرّب إنشاء فاتورة مبيعات، استعراض QR الضريبي، مقارنة الفروع، وإدارة الخزينة والأصناف مباشرة دون أي تثبيت.",
+          ctaPrimary: "فتح الديمو التفاعلي",
+          ctaRepo: "صفحة المشروع على GitHub",
+          footerCopy: "Mo-ERP — معرض الأعمال الرسمي والديمو التفاعلي (تطوير محمد رضا).",
+          footerDemo: "الديمو الحي",
+          closeBtn: "إغلاق (Esc)",
+          prevAria: "الشاشة السابقة",
+          nextAria: "الشاشة التالية",
+          toggleLabel: "EN",
+          toggleAria: "Switch language to English",
+        },
+        en: {
+          pageTitle: "Mo-ERP — Offline-First Multi-Branch Desktop ERP & POS for Windows",
+          skip: "Skip to main content",
+          brandSub: "Offline-First Multi-Branch ERP & POS",
+          navAria: "Primary navigation",
+          navScreens: "Live Modules",
+          navOps: "Operations",
+          navArch: "Architecture & Security",
+          navSpecs: "Tech Stack",
+          navDemo: "Launch Live Demo",
+          heroTitle: "The multi-branch ERP & POS that never stops selling offline",
+          heroLead: "A production-hardened Windows desktop suite for retail chains, supermarkets, and commercial businesses — featuring AES-256-GCM offline POS queueing, MySQL ACID sync, ZATCA Phase-1 QR, and 3-role silent printing.",
+          heroCta: "Launch Interactive Demo",
+          sandboxLabel: "Demo Password:",
+          cockpitAria: "Interactive Mo-ERP screen explorer",
+          railTitle: "Live Mo-ERP Modules",
+          railDemoBtn: "Open Interactive Browser Demo",
+          railFooterNote: "Runs locally in your browser with zero setup — preloaded with inventory, invoices, branches, and reports.",
+          zoomBtn: "Inspect Fullscreen",
+          zoomHint: "Click the screen to open full-resolution lightbox",
+          metricsAria: "Engineering verification metrics",
+          m1Title: "Zero-Downtime Cashiering",
+          m1Sub: "AES-256-GCM encrypted FIFO outbox with idempotent sync_tx_log replay.",
+          m2Num: "16 + 4 Tables",
+          m2Title: "Sahl ERP Schema Parity",
+          m2Sub: "Bidirectional compatibility with 16 Sahl MySQL tables plus 4 security/sync tables.",
+          m3Num: "3 Silent Roles",
+          m3Title: "Instant Hardware Printing",
+          m3Sub: "Dedicated bindings for A4, 80mm thermal receipts, and barcode labels with Win32_Printer checks.",
+          m4Title: "Automated Tests Passing",
+          m4Sub: "Covering live MySQL concurrency, offline outbox survival, and Rust/Tauri v2 parity.",
+          opsHeading: "Built for real checkout pressure and multi-branch control",
+          opsLead: "Three core operational pillars engineered to eliminate retail bottlenecks: uninterrupted offline POS, independent branch stock & P&L, and ZATCA-compliant silent printing.",
+          sp1Title: "High-speed POS with resilient offline auto-sync",
+          sp1Desc: "Run multiple simultaneous cashiers per branch backed by MySQL ACID transactions. If LAN or cloud drops, checkout and thermal printing continue seamlessly and auto-sync in order upon recovery.",
+          sp1p1: "Barcode scanner, weighing-scale parser, multi-unit pricing, and F2 / F9 / Ctrl+S workflows.",
+          sp1p2: "Duplicate-proof replay via UNIQUE client_tx_id with poison-pill quarantine so queues never stall.",
+          sp1p3: "30-second encrypted LAN device pairing using MOERP-CONN1 tokens and a 6-digit PIN.",
+          sp2Title: "Independent branch inventory and 12 financial reports",
+          sp2Desc: "Each branch runs with isolated warehouse stock, cashboxes, and permissions, while management views side-by-side branch sales, COGS, net profit, margins, and cashier totals.",
+          sp2p1: "Side-by-side comparison of net sales, COGS, net profit, margin %, and inventory valuation per branch.",
+          sp2p2: "Strict Main-Process branch RBAC (allowedStoreIds / allowedCashboxIds) enforced on every mutation.",
+          sp2p3: "Atomic inter-branch stock transfers and one-click Excel / CSV report exports.",
+          sp3Title: "ZATCA Phase-1 QR invoicing and smart 3-role silent printing",
+          sp3Desc: "Generates byte-accurate TLV Base64 QR codes (Tags 1–5) with Arabic amount-in-words and routes every document silently to its dedicated A4, 80mm thermal, or barcode printer.",
+          sp3p1: "Ready-to-print A4 and 80mm thermal templates with a built-in QR decoder and byte comparator.",
+          sp3p2: "Integrated Code-128B & EAN-13 SVG Barcode Studio with 21 configurable sticker parameters.",
+          sp3p3: "First-time auto-binding and live Windows Win32_Printer offline spooler detection.",
+          archHeading: "Architecture, Security & Offline Licensing",
+          archLead: "A hardened desktop architecture separating the sandboxed React renderer from encryption, database ACID logic, and Windows hardware — paired with a native Rust + Tauri v2 License Studio.",
+          archCta: "Try the Live Demo",
+          a1Title: "Sandboxed Renderer & Zero Exposed Secrets",
+          a1Desc: "React 19 runs inside a strict Electron sandbox with contextIsolation, CSP, and typed preload; MySQL passwords and TLS PEM certs never leave the Main Process.",
+          a2Title: "Windows DPAPI + AES-256-GCM Credential Vault",
+          a2Desc: "Master keys are wrapped by Windows DPAPI to encrypt local company vaults, offline POS outbox entries, and cloud credentials at rest.",
+          a3Title: "scrypt Authentication & Brute-Force Lockout",
+          a3Desc: "scrypt password hashing with timingSafeEqual verification, 5-attempt / 15-minute lockout across workstations, and 100% parameterized SQL.",
+          a4Title: "Offline Ed25519 Licensing + Rust / Tauri v2 Studio",
+          a4Desc: "Hardware-bound Ed25519 licenses verified 100% offline with monotonic clock-tamper defense and read-only grace mode, issued via the companion Rust + Tauri v2 app.",
+          a5Title: "14-Copy Rolling SHA-256 Encrypted Backups",
+          a5Desc: "Automatic encrypted snapshots on close, on schedule, and before restores or migrations, verified via SHA-256 with optional secondary USB/cloud target.",
+          a6Title: "1-Click Growth: Local Vault → LAN → Cloud TLS MySQL",
+          a6Desc: "Start immediately on a zero-server encrypted local vault and promote cleanly with one click to LAN or TLS 1.2+ Cloud MySQL as branches grow.",
+          tblHeading: "Technical Stack & Scope Matrix",
+          tblLead: "Concise overview of engineering layers, automated verification gates, and what the browser sandbox includes versus the private desktop distribution.",
+          thLayer: "Layer",
+          thTech: "Technologies & Standards",
+          thScope: "Verification & Scope",
+          r1c1: "Desktop Shell",
+          r1c3: "Windows x64 installer with native 32-bit DIB ICO assets and verified packaged smoke tests.",
+          r2c1: "Frontend UI",
+          r2c3: "Zero TypeScript errors, WCAG AA contrast, and 0 UI audit findings across all 10 screens.",
+          r3c1: "Database & Sync",
+          r3c3: "16 Sahl ERP tables + 4 security/sync tables with ACID FOR UPDATE concurrency.",
+          r4c1: "Compliance & Hardware",
+          r4c3: "Silent A4, 80mm thermal, and barcode printing plus weighing-scale barcode parsing.",
+          r5c1: "License Studio",
+          r5c3: "Automated cryptographic parity tests between the Rust binary and Electron LicenseService.",
+          r6c1: "Public Live Demo",
+          r6c3: "Interactive browser build on GitHub Pages; production source and .exe remain private.",
+          ctaTitle: "Experience Mo-ERP live in your browser",
+          ctaDesc: "Sign in with password 1234 to create POS invoices, inspect ZATCA QR codes, compare multi-branch P&L reports, and explore treasury & inventory with zero setup.",
+          ctaPrimary: "Open Interactive Demo",
+          ctaRepo: "View GitHub Repository",
+          footerCopy: "Mo-ERP — Official Portfolio Showcase & Live Demo (by Mohamed Reda).",
+          footerDemo: "Live Demo",
+          closeBtn: "Close (Esc)",
+          prevAria: "Previous screen",
+          nextAria: "Next screen",
+          toggleLabel: "عربي",
+          toggleAria: "التبديل إلى اللغة العربية",
+        },
+      };
+
+      let lang = "ar";
+      let activeIndex = 0;
+
+      const tablist = document.getElementById("module-tablist");
+      const stageImg = document.getElementById("stage-img");
+      const stageTitle = document.getElementById("stage-title");
+      const stageDesc = document.getElementById("stage-desc");
+      const stageTags = document.getElementById("stage-tags");
+      const railCounter = document.getElementById("rail-counter");
+      const langToggle = document.getElementById("lang-toggle");
+      const prevBtn = document.getElementById("prev-screen");
+      const nextBtn = document.getElementById("next-screen");
       const lightbox = document.getElementById("shot-lightbox");
       const lightboxImg = document.getElementById("lightbox-img");
       const lightboxTitle = document.getElementById("lightbox-title");
 
-      document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
+      function renderTabs() {
+        tablist.innerHTML = "";
+        MODULES.forEach((mod, idx) => {
+          const t = mod[lang];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "module-btn";
+          btn.role = "tab";
+          btn.id = `tab-${mod.id}`;
+          btn.setAttribute("aria-selected", String(idx === activeIndex));
+          btn.setAttribute("aria-controls", "stage-panel");
+          btn.innerHTML = `
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${mod.icon}</svg>
+            <span class="module-btn-text">
+              <strong>${t.nav}</strong>
+              <small>${t.sub}</small>
+            </span>
+          `;
+          btn.addEventListener("click", () => selectModule(idx));
+          tablist.appendChild(btn);
+        });
+      }
+
+      function selectModule(index) {
+        activeIndex = (index + MODULES.length) % MODULES.length;
+        const mod = MODULES[activeIndex];
+        const t = mod[lang];
+        stageImg.src = mod.src;
+        stageImg.alt = t.title;
+        stageTitle.textContent = t.title;
+        stageDesc.textContent = t.desc;
+        railCounter.textContent = `${activeIndex + 1} / ${MODULES.length}`;
+        stageTags.innerHTML = t.tags
+          .map((tag) => `<span class="tag-chip">${tag}</span>`)
+          .join("");
+
+        tablist.querySelectorAll(".module-btn").forEach((el, idx) => {
+          el.setAttribute("aria-selected", String(idx === activeIndex));
+        });
+      }
+
+      function openLightbox(index) {
+        const mod = MODULES[index];
+        const t = mod[lang];
+        lightboxImg.hidden = false;
+        lightboxImg.src = mod.src;
+        lightboxImg.alt = t.title;
+        lightboxTitle.textContent = t.title;
+        lightbox.showModal();
+      }
+
+      function applyLanguage(nextLang) {
+        lang = nextLang;
+        const dict = COPY[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        document.title = dict.pageTitle;
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (key && dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-aria");
+          if (key && dict[key]) el.setAttribute("aria-label", dict[key]);
+        });
+
+        langToggle.textContent = dict.toggleLabel;
+        langToggle.setAttribute("aria-label", dict.toggleAria);
+        prevBtn.setAttribute("aria-label", dict.prevAria);
+        nextBtn.setAttribute("aria-label", dict.nextAria);
+
+        renderTabs();
+        selectModule(activeIndex);
+      }
+
+      langToggle.addEventListener("click", () => {
+        applyLanguage(lang === "ar" ? "en" : "ar");
+      });
+
+      prevBtn.addEventListener("click", () => selectModule(activeIndex - 1));
+      nextBtn.addEventListener("click", () => selectModule(activeIndex + 1));
+
+      document.getElementById("stage-frame-trigger").addEventListener("click", () => {
+        openLightbox(activeIndex);
+      });
+      document.getElementById("stage-zoom-btn").addEventListener("click", () => {
+        openLightbox(activeIndex);
+      });
+
+      document.querySelectorAll("[data-lightbox-index]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const src = btn.getAttribute("data-lightbox-src") || "";
-          const title = btn.getAttribute("data-lightbox-title") || "معاينة الشاشة";
-          lightboxImg.hidden = false;
-          lightboxImg.src = src;
-          lightboxImg.alt = title;
-          lightboxTitle.textContent = title;
-          lightbox.showModal();
+          const idx = Number(btn.getAttribute("data-lightbox-index") || "0");
+          openLightbox(idx);
         });
       });
 
@@ -1224,6 +2257,9 @@
           if (pressedOutside && isOutside(e, lightbox)) lightbox.close();
         });
       }
+
+      // Initialize default Arabic RTL state
+      applyLanguage("ar");
     </script>
   </body>
 </html>
