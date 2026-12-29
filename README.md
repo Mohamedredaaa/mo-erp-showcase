@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
   <img src="docs/favicon.svg" alt="Mo-ERP Logo" width="88" height="88" />
   <h1>Mo-ERP</h1>
   <p>
@@ -22,7 +22,7 @@
     <img src="https://img.shields.io/badge/TypeScript-5.7%20Strict-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.7 Strict" />
     <img src="https://img.shields.io/badge/MySQL-5.7%20%2F%208.0%20ACID-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL ACID" />
     <img src="https://img.shields.io/badge/License%20Studio-Rust%20%2B%20Tauri%20v2-DEA584?style=flat-square&logo=rust&logoColor=black" alt="Rust + Tauri v2" />
-    <img src="https://img.shields.io/badge/Tests-77%20Passing-16A34A?style=flat-square" alt="77 Tests Passing" />
+    <img src="https://img.shields.io/badge/Tests-80%20Passing-16A34A?style=flat-square" alt="77 Tests Passing" />
     <img src="https://img.shields.io/badge/Status-Proprietary%20Showcase-475569?style=flat-square" alt="Proprietary Showcase" />
   </p>
 
@@ -181,7 +181,7 @@ flowchart LR
 ## Engineering Verification
 
 - **Strict TypeScript:** Zero `any`, zero compiler errors across Renderer, Electron Main, and License Studio.
-- **77 / 77 Automated Tests Passing:** Live MySQL concurrency & ACID serialization, offline POS outbox survival & auto-sync, branch RBAC isolation, full relational round-trip mapping, Rust/Tauri cryptographic parity, backup tamper rejection, and silent printer decision tests.
+- **80 / 80 Automated Tests Passing:** Live MySQL concurrency & ACID serialization, offline POS outbox survival & auto-sync, branch RBAC isolation, full relational round-trip mapping, Rust/Tauri cryptographic parity, backup tamper rejection, and silent printer decision tests.
 - **UI & Accessibility Audit:** **0 findings** across all 10 live screens (WCAG AA contrast, native `<dialog>`, full RTL keyboard navigation, zero horizontal overflow).
 
 ---
@@ -222,3 +222,4 @@ flowchart LR
 <p align="center">
   <sub>© 2026 Mohamed Reda — Mo-ERP Portfolio Showcase. All rights reserved.</sub>
 </p>
+
