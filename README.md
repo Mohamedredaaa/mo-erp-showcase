@@ -64,7 +64,7 @@ Try Mo-ERP directly in your browser — no installation required:
 
 ## Overview
 
-**Mo-ERP** is a production-hardened Windows desktop ERP & Point-of-Sale suite engineered for supermarkets, retail chains, and multi-branch commercial businesses. Built with an editorial Arabic RTL interface (**Cypress & Alabaster** design language, WCAG AA contrast), it combines **offline-first cashier continuity**, **independent per-branch inventory and P&L analytics**, **100% compatibility with Sahl ERP's 16 MySQL tables**, **ZATCA Phase-1 QR invoicing**, **smart silent printing**, and **hardware-bound Ed25519 offline licensing** backed by a companion **Rust + Tauri v2 License Studio**.
+**Mo-ERP** is a production-hardened Windows desktop ERP & Point-of-Sale suite engineered for supermarkets, retail chains, and multi-branch commercial businesses. Built with an editorial Arabic RTL interface (**Cypress & Alabaster** design language, WCAG AA contrast), it combines **offline-first cashier continuity**, **independent per-branch inventory and P&L analytics**, **a 20-table relational MySQL ACID architecture (Local / LAN / Cloud TLS)**, **ZATCA Phase-1 QR invoicing**, **smart silent printing**, and **hardware-bound Ed25519 offline licensing** backed by a companion **Rust + Tauri v2 License Studio**.
 
 ---
 
@@ -98,7 +98,7 @@ Try Mo-ERP directly in your browser — no installation required:
     </td>
     <td width="50%" valign="top">
       <img src="docs/screenshots/07-settings-mysql.png" alt="Company Identity, ZATCA VAT and Multi-Company MySQL" width="100%" />
-      <p align="center"><strong>Multi-Company Profiles &amp; Cloud/LAN MySQL</strong><br/><sub>Isolated encrypted local vaults or TLS-secured MySQL servers, 1-click Local → MySQL promotion, Sahl 16-table import, and 14-copy rolling encrypted backups.</sub></p>
+      <p align="center"><strong>Multi-Company Profiles &amp; Cloud/LAN MySQL</strong><br/><sub>Isolated encrypted local vaults or TLS-secured MySQL servers, 1-click Local → MySQL promotion, existing MySQL import, and 14-copy rolling encrypted backups.</sub></p>
     </td>
   </tr>
 </table>
@@ -117,7 +117,7 @@ Try Mo-ERP directly in your browser — no installation required:
 | --- | --- |
 | **Offline-First POS & Auto-Sync** | When LAN or cloud connectivity drops, cashiers keep selling and printing without interruption. Sales, returns, and receipts queue in an **AES-256-GCM** encrypted FIFO outbox, replay idempotently via `sync_tx_log` (`UNIQUE client_tx_id`), quarantine poison-pill errors, and surface stock conflicts transparently. |
 | **Multi-Branch Concurrency & Analytics** | Supports simultaneous multi-cashier terminals per branch alongside independent per-branch inventory. Enforces **MySQL ACID transactions** (`SELECT ... FOR UPDATE`), atomic inter-branch transfers, 30-second encrypted LAN device pairing (`MOERP-CONN1` + 6-digit PIN), and Main-Process branch RBAC. |
-| **Sahl ERP 16-Table Compatibility** | Full bidirectional schema parity with Sahl ERP's 16 MySQL tables plus 4 dedicated security/sync tables (`audit_logs`, `login_attempts`, `security_alerts`, `sync_tx_log`) — enabling drop-in migrations without losing historical ledgers. |
+| **20-Table ACID MySQL Engine** | Complete 16-table core ERP/accounting relational schema plus 4 dedicated security & sync tables (`audit_logs`, `login_attempts`, `security_alerts`, `sync_tx_log`) — start locally with zero server and promote to LAN or TLS 1.2+ Cloud MySQL with one click. |
 | **ZATCA Phase-1 QR & Hardware Barcode** | Exact TLV Tags 1–5 Base64 QR encoder with built-in byte-for-byte comparator and decoder, ISO/IEC 15417 **Code-128B** & **EAN-13** crisp SVG Barcode Studio (21 sticker parameters), and weighing-scale barcode parsing (`21xxxxxwwwwwc`). |
 | **Smart Silent Printing (3 Roles)** | Dedicated silent printing bindings for **A4 Invoices/Reports**, **80mm Thermal Receipts**, and **Thermal Barcode Labels**. Auto-binds on first print and detects offline/unplugged Windows printers (`Win32_Printer`) with instant fallback selection. |
 | **Fortress Security & Offline Licensing** | Hardened Electron sandbox (`sandbox: true`, `contextIsolation: true`, strict CSP, zero secrets in renderer), **Windows DPAPI** + `AES-256-GCM` credential vault, `scrypt` + `timingSafeEqual` auth with 5-attempt/15-min lockout, 14-copy rolling SHA-256 backups, and hardware-bound **Ed25519** offline licenses. |
@@ -157,7 +157,7 @@ flowchart LR
 
     subgraph Storage["Isolated Storage Backends"]
         Local["Encrypted Local Vault (.enc)"]
-        MySQL["LAN / Cloud TLS MySQL (16 Sahl + 4 Security/Sync Tables)"]
+        MySQL["LAN / Cloud TLS MySQL (16 Core ERP + 4 Security/Sync Tables)"]
     end
 
     Sync --> Local
@@ -181,7 +181,7 @@ flowchart LR
 ## Engineering Verification
 
 - **Strict TypeScript:** Zero `any`, zero compiler errors across Renderer, Electron Main, and License Studio.
-- **77 / 77 Automated Tests Passing:** Live MySQL concurrency & ACID serialization, offline POS outbox survival & auto-sync, branch RBAC isolation, Sahl 16-table round-trip mapping, Rust/Tauri cryptographic parity, backup tamper rejection, and silent printer decision tests.
+- **77 / 77 Automated Tests Passing:** Live MySQL concurrency & ACID serialization, offline POS outbox survival & auto-sync, branch RBAC isolation, full relational round-trip mapping, Rust/Tauri cryptographic parity, backup tamper rejection, and silent printer decision tests.
 - **UI & Accessibility Audit:** **0 findings** across all 10 live screens (WCAG AA contrast, native `<dialog>`, full RTL keyboard navigation, zero horizontal overflow).
 
 ---
@@ -210,7 +210,7 @@ flowchart LR
 ### أبرز نقاط القوة
 - **عمل الكاشير أوفلاين بدون توقف مع المزامنة التلقائية:** عند انقطاع الإنترنت أو الشبكة، يواصل الكاشير البيع والطباعة بشكل طبيعي مع حفظ العمليات في طابور مشفّر (`AES-256-GCM`) ورفعها تلقائياً بالترتيب دون تكرار فور عودة الاتصال.
 - **إدارة متعددة الفروع بمخزون مستقل وتحليلات فورية:** مقارنة شاملة بين الفروع (صافي المبيعات، التكلفة، صافي الربح، الهامش، متوسط الفاتورة، أداء الكاشير، والنواقص) مع تحويلات مخزنية ذرية وصلاحيات دقيقة لكل مستخدم ومخزن وخزينة.
-- **توافق 100% مع قاعدة بيانات برنامج سهل (16 جدول MySQL):** إمكانية البدء فوراً على خزنة محلية مشفرة بدون خادم، أو الترقية بضغطة زر إلى خادم MySQL محلي/شبكي (وربط الأجهزة خلال 30 ثانية عبر رمز مشفّر) أو سحابي مشفّر بـ `TLS 1.2+`.
+- **قاعدة بيانات MySQL علاقاتية مرنة (20 جدول ACID):** إمكانية البدء فوراً على خزنة محلية مشفرة بدون خادم، أو الترقية بضغطة زر إلى خادم MySQL محلي/شبكي (وربط الأجهزة خلال 30 ثانية عبر رمز مشفّر) أو سحابي مشفّر بـ `TLS 1.2+`.
 - **فاتورة إلكترونية (ZATCA Phase-1) واستوديو باركود وميزان إلكتروني:** توليد رمز QR مطابق بايت-ببايت، وطباعة ملصقات باركود `Code-128B / EAN-13`، وقراءة باركود الميزان الإلكتروني تلقائياً.
 - **الطباعة الصامتة الذكية لـ 3 طابعات مستقلة:** ربط تلقائي لطابعة `A4` وطابعة الكاشير الحرارية `80mm` وطابعة الباركود، مع اكتشاف فوري لانفصال أي طابعة في ويندوز.
 - **تأمين متكامل ونظام تراخيص أوفلاين (Ed25519 + Rust/Tauri):** تشفير كامل بـ `Windows DPAPI + AES-256-GCM`، مصادقة `scrypt` مع قفل ضد محاولات الاختراق، 14 نسخة احتياطية مشفرة دورياً، وتطبيق مستقل للمالك مبني بـ **Rust + Tauri v2** لإصدار وتجديد التراخيص أوفلاين.

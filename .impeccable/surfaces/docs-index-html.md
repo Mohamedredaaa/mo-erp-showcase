@@ -8,7 +8,7 @@ related_targets: []
 # Surface Brief — docs/index.html (Mo-ERP GitHub Pages Showcase)
 
 - **Scope:** Public bilingual (Arabic RTL default + instant English LTR switch) GitHub Pages product showcase for `Mo-ERP`, linking directly to the interactive browser sandbox (`./demo/`, password `1234`).
-- **Mode:** Persuade + Experience (hybrid: store owners grasp immediate operational reliability; technical reviewers inspect offline-first sync, ACID MySQL, Sahl 16-table parity, DPAPI/Ed25519 security, and Rust/Tauri License Studio).
+- **Mode:** Persuade + Experience (hybrid: store owners grasp immediate operational reliability; technical reviewers inspect offline-first sync, ACID MySQL, 20-table relational ERP engine, DPAPI/Ed25519 security, and Rust/Tauri License Studio).
 - **Audience:** Commercial business owners (supermarkets, multi-branch retail in MENA) and technical portfolio evaluators.
 - **Primary Action:** Launch live interactive demo (`./demo/`) with visible `1234` sandbox credentials; secondary action: switch live screens directly inside the first viewport or open full-resolution lightbox inspection.
 - **Constraints:** Exact Mo-ERP `Cypress & Alabaster` design tokens from `d:\Dev\Projects\Mo-ERP\src\index.css`, self-hosted Tajawal fonts, zero proprietary source or `.exe` distribution, zero fabricated testimonials/pricing, WCAG AA contrast, zero horizontal overflow across desktop & mobile, bilingual AR/EN parity.

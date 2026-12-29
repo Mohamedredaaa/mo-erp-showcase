@@ -13,7 +13,7 @@ delegated: Static self-hosted HTML/CSS/JS on GitHub Pages (`/docs`) with zero ru
 ## Users
 
 1. **Commercial buyers & store owners** (supermarkets, multi-branch retail stores, distributors, and accountants in Egypt, Saudi Arabia, and MENA) evaluating Mo-ERP to run daily POS, multi-warehouse inventory, treasury, installments, and ZATCA Phase-1 invoicing without stopping when internet drops.
-2. **Technical evaluators & portfolio reviewers** (hiring managers, CTOs, and freelance clients) inspecting engineering rigor: offline-first AES-256-GCM outbox + MySQL ACID sync, Sahl ERP 16-table schema parity, hardened Electron security, 77/77 automated tests, and the companion Rust + Tauri v2 Ed25519 License Studio.
+2. **Technical evaluators & portfolio reviewers** (hiring managers, CTOs, and freelance clients) inspecting engineering rigor: offline-first AES-256-GCM outbox + MySQL ACID sync, 20-table relational MySQL architecture, hardened Electron security, 77/77 automated tests, and the companion Rust + Tauri v2 Ed25519 License Studio.
 
 ## Product Purpose
 
@@ -21,7 +21,7 @@ Public portfolio showcase and interactive live sandbox gateway for **Mo-ERP** (h
 
 ## Positioning
 
-Unlike web-only cloud ERPs that freeze checkout lanes when internet drops—or legacy Windows ERPs stuck on a single unencrypted machine—Mo-ERP delivers continuous offline-first POS with AES-256-GCM FIFO auto-sync, MySQL ACID multi-cashier concurrency, independent per-branch inventory and P&L analytics, 100% 16-table parity with Sahl ERP, 3-role silent Windows printing, and offline Ed25519 hardware licensing backed by a native Rust + Tauri v2 License Studio.
+Unlike web-only cloud ERPs that freeze checkout lanes when internet drops—or legacy Windows ERPs stuck on a single unencrypted machine—Mo-ERP delivers continuous offline-first POS with AES-256-GCM FIFO auto-sync, MySQL ACID multi-cashier concurrency, independent per-branch inventory and P&L analytics, a 20-table relational MySQL architecture, 3-role silent Windows printing, and offline Ed25519 hardware licensing backed by a native Rust + Tauri v2 License Studio.
 
 ## Operating Context
 
@@ -34,7 +34,7 @@ Unlike web-only cloud ERPs that freeze checkout lanes when internet drops—or l
 - Confirmed verified facts only:
   - Offline-first POS queueing (`AES-256-GCM` FIFO outbox) with idempotent `sync_tx_log` (`UNIQUE client_tx_id`) and poison-pill quarantine.
   - Multi-branch independent inventory, atomic transfers, per-branch P&L/margin/COGS/cashier comparison, and Main-Process branch RBAC.
-  - 100% compatibility with Sahl ERP's 16 MySQL tables + 4 security/sync tables (`audit_logs`, `login_attempts`, `security_alerts`, `sync_tx_log`).
+  - 20-table relational MySQL architecture (16 core ERP/accounting tables + 4 security/sync tables: `audit_logs`, `login_attempts`, `security_alerts`, `sync_tx_log`).
   - ZATCA Phase-1 TLV Base64 QR (Tags 1–5) + Arabic Tafqeet + Code-128B/EAN-13 Barcode Studio + weighing-scale barcode parsing.
   - Smart silent Windows printing across 3 independent roles (`A4`, `80mm Thermal`, `Barcode`) with `Win32_Printer` offline detection.
   - Hardened Electron sandbox (`sandbox: true`, `contextIsolation: true`, zero secrets in renderer), Windows DPAPI + AES-256-GCM vault, `scrypt` + `timingSafeEqual` 5-attempt/15-min lockout, 14-copy rolling SHA-256 backups, and Ed25519 offline licenses paired with native Rust + Tauri v2 License Studio.

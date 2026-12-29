@@ -1453,9 +1453,9 @@
               <span data-i18n="m1Sub">طابور مشفر AES-256-GCM ومزامنة FIFO تلقائية عبر sync_tx_log بدون تكرار.</span>
             </div>
             <div class="ledger-cell">
-              <strong class="tnum" data-i18n="m2Num">16 + 4 جداول</strong>
-              <b data-i18n="m2Title">توافق كامل مع سهل ERP</b>
-              <span data-i18n="m2Sub">توافق ثنائي الاتجاه مع 16 جدول MySQL + 4 جداول للأمان والتدقيق والمزامنة.</span>
+              <strong class="tnum" data-i18n="m2Num">20 جدول MySQL</strong>
+              <b data-i18n="m2Title">قاعدة بيانات ACID متكاملة</b>
+              <span data-i18n="m2Sub">16 جدولاً محاسبياً وتجارياً + 4 جداول للأمان والتدقيق والمزامنة متعددة الفروع.</span>
             </div>
             <div class="ledger-cell">
               <strong class="tnum" data-i18n="m3Num">3 طابعات صامتة</strong>
@@ -1710,7 +1710,7 @@
                 <tr>
                   <td data-i18n="r3c1">قواعد البيانات والمزامنة</td>
                   <td><bdi class="ltr">mysql2/promise (MySQL 5.7/8.0 + TLS 1.2+) · AES-256-GCM Vault &amp; Outbox</bdi></td>
-                  <td data-i18n="r3c3">16 جدول سهل ERP + 4 جداول أمان ومزامنة، معاملات ACID FOR UPDATE.</td>
+                  <td data-i18n="r3c3">20 جدول MySQL علاقاتياً (16 أساسياً + 4 للأمان والمزامنة) ومعاملات ACID FOR UPDATE.</td>
                 </tr>
                 <tr>
                   <td data-i18n="r4c1">الفوترة والأجهزة</td>
@@ -1906,14 +1906,14 @@
             nav: "الإعدادات وMySQL",
             sub: "تعدد الشركات والنسخ الاحتياطي",
             title: "هوية الشركة، الضريبة، وربط MySQL السحابي والمحلي",
-            desc: "إدارة عدة شركات معزولة، ترقية بضغطة زر من الخزنة المحلية إلى MySQL، استيراد قواعد سهل، و14 نسخة احتياطية مشفّرة.",
+            desc: "إدارة عدة شركات معزولة، ترقية بضغطة زر من الخزنة المحلية إلى MySQL، استيراد قواعد MySQL قائمة، و14 نسخة احتياطية مشفّرة.",
             tags: ["ترقية محلي ← MySQL", "تشفير TLS 1.2+ السحابي", "14 نسخة احتياطية SHA-256"],
           },
           en: {
             nav: "Settings & MySQL",
             sub: "Multi-Company & Backups",
             title: "Company Identity, VAT & Cloud/LAN MySQL",
-            desc: "Manage isolated company profiles, 1-click Local-to-MySQL promotion, Sahl 16-table import, and 14-copy rolling encrypted backups.",
+            desc: "Manage isolated company profiles, 1-click Local-to-MySQL promotion, existing MySQL database import, and 14-copy rolling encrypted backups.",
             tags: ["1-Click Local → MySQL", "TLS 1.2+ Cloud Sync", "14-Copy SHA-256 Backups"],
           },
         },
@@ -1962,9 +1962,9 @@
           metricsAria: "مؤشرات التحقق التقني",
           m1Title: "كاشير لا يتوقف أبداً",
           m1Sub: "طابور مشفر AES-256-GCM ومزامنة FIFO تلقائية عبر sync_tx_log بدون تكرار.",
-          m2Num: "16 + 4 جداول",
-          m2Title: "توافق كامل مع سهل ERP",
-          m2Sub: "توافق ثنائي الاتجاه مع 16 جدول MySQL + 4 جداول للأمان والتدقيق والمزامنة.",
+          m2Num: "20 جدول MySQL",
+          m2Title: "قاعدة بيانات ACID متكاملة",
+          m2Sub: "16 جدولاً محاسبياً وتجارياً + 4 جداول للأمان والتدقيق والمزامنة متعددة الفروع.",
           m3Num: "3 طابعات صامتة",
           m3Title: "طباعة فورية بدون نوافذ",
           m3Sub: "ربط مستقل لـ A4 وريسيت 80mm وملصقات الباركود مع كشف انقطاع Win32_Printer.",
@@ -2012,7 +2012,7 @@
           r2c1: "واجهة المستخدم",
           r2c3: "صفر أخطاء TypeScript، تباين WCAG AA، تدقيق واجهات 0 ملاحظات عبر 10 شاشات.",
           r3c1: "قواعد البيانات والمزامنة",
-          r3c3: "16 جدول سهل ERP + 4 جداول أمان ومزامنة، معاملات ACID FOR UPDATE.",
+          r3c3: "20 جدول MySQL علاقاتياً (16 أساسياً + 4 للأمان والمزامنة) ومعاملات ACID FOR UPDATE.",
           r4c1: "الفوترة والأجهزة",
           r4c3: "طباعة صامتة لـ A4 و80mm والباركود، وقراءة باركود الميزان الإلكتروني.",
           r5c1: "تطبيق التراخيص",
@@ -2054,9 +2054,9 @@
           metricsAria: "Engineering verification metrics",
           m1Title: "Zero-Downtime Cashiering",
           m1Sub: "AES-256-GCM encrypted FIFO outbox with idempotent sync_tx_log replay.",
-          m2Num: "16 + 4 Tables",
-          m2Title: "Sahl ERP Schema Parity",
-          m2Sub: "Bidirectional compatibility with 16 Sahl MySQL tables plus 4 security/sync tables.",
+          m2Num: "20 ACID Tables",
+          m2Title: "Relational MySQL Engine",
+          m2Sub: "16 core ERP & accounting tables plus 4 dedicated security, audit, and offline-sync tables.",
           m3Num: "3 Silent Roles",
           m3Title: "Instant Hardware Printing",
           m3Sub: "Dedicated bindings for A4, 80mm thermal receipts, and barcode labels with Win32_Printer checks.",
@@ -2104,7 +2104,7 @@
           r2c1: "Frontend UI",
           r2c3: "Zero TypeScript errors, WCAG AA contrast, and 0 UI audit findings across all 10 screens.",
           r3c1: "Database & Sync",
-          r3c3: "16 Sahl ERP tables + 4 security/sync tables with ACID FOR UPDATE concurrency.",
+          r3c3: "20 relational MySQL tables (16 core + 4 security/sync) with ACID FOR UPDATE concurrency.",
           r4c1: "Compliance & Hardware",
           r4c3: "Silent A4, 80mm thermal, and barcode printing plus weighing-scale barcode parsing.",
           r5c1: "License Studio",
