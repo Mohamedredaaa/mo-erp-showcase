@@ -1,0 +1,73 @@
+﻿<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta
+      name="description"
+      content="Mo-ERP — نظام سطح مكتب متكامل للمحاسبة والمخزون والفواتير الضريبية ونقاط البيع"
+    />
+    <link rel="icon" href="./favicon.svg" />
+    <title>Mo-ERP Live Interactive Demo — تجربة حية للنظام</title>
+    <script type="module" crossorigin src="./assets/index-ChhVB8Yi.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/store-context-Dl-MeFMo.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-mc_Fmd-m.css">
+  </head>
+  <body>
+    <div id="root"></div>
+      <style>
+      #moerp-demo-bar {
+        position: fixed;
+        inset-block-end: 14px;
+        inset-inline-end: 14px;
+        z-index: 9999;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(13, 50, 45, 0.94);
+        color: #f2f7f5;
+        font-family: "Tajawal", system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        box-shadow: 0 10px 28px rgba(8, 34, 30, 0.28);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+      }
+      #moerp-demo-bar a {
+        color: #99f6e4;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      #moerp-demo-bar code {
+        direction: ltr;
+        unicode-bidi: isolate;
+        background: rgba(255, 255, 255, 0.14);
+        padding: 1px 6px;
+        border-radius: 6px;
+        font-family: ui-monospace, Consolas, monospace;
+      }
+      #moerp-demo-bar button {
+        background: transparent;
+        color: #cbd5e1;
+        border: 0;
+        cursor: pointer;
+        font-size: 15px;
+        line-height: 1;
+        padding: 2px 4px;
+      }
+      @media print {
+        #moerp-demo-bar { display: none !important; }
+      }
+    </style>
+    <div id="moerp-demo-bar" dir="rtl" role="status">
+      <span>ديمو تفاعلي · كلمة المرور <code>1234</code></span>
+      <a href="../">صفحة العرض</a>
+      <button type="button" aria-label="إخفاء شريط الديمو" onclick="this.parentElement.remove()">×</button>
+    </div>
+  </body>
+</html>
+
+

@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d322d" />
+    <title>Mo-ERP — نظام إدارة الموارد ونقاط البيع والمخزون متعدد الفروع</title>
+    <meta
+      name="description"
+      content="Mo-ERP — نظام سطح مكتب احترافي لإدارة المحاسبة والمخزون ونقاط البيع لنظام ويندوز، يعمل أوفلاين ويزامن تلقائياً مع MySQL ويدعم ZATCA QR وتعدد الفروع والطباعة الصامتة."
+    />
+    <meta property="og:title" content="Mo-ERP — Offline-First Multi-Branch Desktop ERP & POS" />
+    <meta
+      property="og:description"
+      content="جرّب الديمو التفاعلي مباشرة في المتصفح واستعرض شاشات ومعمارية نظام Mo-ERP للمحاسبة ونقاط البيع وتعدد الفروع."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://mohamedredaaa.github.io/mo-erp-showcase/screenshots/01-dashboard.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      @font-face {
+        font-family: "Tajawal";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("./fonts/tajawal-arabic-400-normal-CyCXRvzh.woff2") format("woff2");
+        unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+      }
+      @font-face {
+        font-family: "Tajawal";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("./fonts/tajawal-latin-400-normal-BVNSOH3d.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Tajawal";
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("./fonts/tajawal-arabic-500-normal-BZ8ojJNu.woff2") format("woff2");
+        unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+      }
+      @font-face {
+        font-family: "Tajawal";
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("./fonts/tajawal-latin-500-normal-CoYeBiSI.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Tajawal";
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("./fonts/tajawal-arabic-700-normal-D2-eand5.woff2") format("woff2");
+        unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+      }
+      @font-face {
+        font-family: "Tajawal";
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("./fonts/tajawal-latin-700-normal-BypgxfGb.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Tajawal";
+        font-style: normal;
+        font-weight: 800;
+        font-display: swap;
+        src: url("./fonts/tajawal-arabic-800-normal-TQp-UTiE.woff2") format("woff2");
+        unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+      }
+      @font-face {
+        font-family: "Tajawal";
+        font-style: normal;
+        font-weight: 800;
+        font-display: swap;
+        src: url("./fonts/tajawal-latin-800-normal-CmI34b-g.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      :root {
+        --bg: #f6f4ef;
+        --surface: #ffffff;
+        --surface-soft: #eef3f0;
+        --cypress: #0d322d;
+        --cypress-deep: #08221e;
+        --teal: #0f766e;
+        --teal-hover: #0b5d56;
+        --gold: #b45309;
+        --ink: #0f1f1d;
+        --ink-muted: #425956;
+        --ink-on-dark: #f2f7f5;
+        --ink-on-dark-muted: #b6d1cb;
+        --border: rgba(13, 50, 45, 0.12);
+        --border-strong: rgba(13, 50, 45, 0.22);
+        --shadow-sm: 0 2px 10px rgba(13, 50, 45, 0.06);
+        --shadow-md: 0 14px 36px rgba(13, 50, 45, 0.1);
+        --shadow-lg: 0 28px 64px rgba(8, 34, 30, 0.18);
+        --radius-md: 16px;
+        --radius-lg: 24px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: "Tajawal", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        scrollbar-color: var(--teal) var(--bg);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      body {
+        margin: 0;
+        line-height: 1.7;
+        background-color: var(--bg);
+        color: var(--ink);
+      }
+
+      ::selection {
+        background: rgba(15, 118, 110, 0.2);
+        color: var(--cypress-deep);
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+        text-underline-offset: 4px;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .ltr {
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+
+      .tnum {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .skip-link {
+        position: absolute;
+        inset-inline-start: 1rem;
+        inset-block-start: -4rem;
+        background: var(--cypress);
+        color: #fff;
+        padding: 0.65rem 1.1rem;
+        border-radius: 10px;
+        font-weight: 700;
+        z-index: 100;
+      }
+
+      .skip-link:focus {
+        inset-block-start: 1rem;
+      }
+
+      .wrap {
+        width: min(1180px, 100% - 2.5rem);
+        margin-inline: auto;
+      }
+
+      /* Topbar */
+      .topbar {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 40;
+        background: rgba(246, 244, 239, 0.9);
+        backdrop-filter: blur(12px);
+        border-block-end: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block: 0.85rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-weight: 800;
+        font-size: 1.15rem;
+        color: var(--cypress);
+      }
+
+      .brand img {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.4rem;
+        font-weight: 600;
+        font-size: 0.96rem;
+        color: var(--ink-muted);
+      }
+
+      .nav-links a:hover {
+        color: var(--cypress);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.65rem 1.25rem;
+        border-radius: 12px;
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 0.95rem;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .btn {
+          transition: background-color 120ms ease, border-color 120ms ease;
+        }
+      }
+
+      .btn-primary {
+        background: var(--teal);
+        color: #ffffff;
+        box-shadow: 0 8px 20px rgba(15, 118, 110, 0.24);
+      }
+
+      .btn-primary:hover {
+        background: var(--teal-hover);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .btn-primary:hover {
+          transform: translateY(-1px);
+        }
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--cypress);
+        border-color: var(--border-strong);
+      }
+
+      .btn-secondary:hover {
+        background: var(--surface-soft);
+        border-color: var(--cypress);
+      }
+
+      .btn-dark-outline {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--ink-on-dark);
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+
+      .btn-dark-outline:hover {
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      .btn-lg {
+        padding: 0.9rem 1.7rem;
+        font-size: 1.05rem;
+        border-radius: 14px;
+      }
+
+      /* Hero */
+      .hero {
+        padding-block: 3.5rem 4rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      .hero h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(2rem, 3.8vw, 3.25rem);
+        line-height: 1.25;
+        font-weight: 800;
+        color: var(--cypress-deep);
+        text-wrap: balance;
+      }
+
+      .hero-lead {
+        margin: 0 0 1.75rem;
+        font-size: 1.12rem;
+        color: var(--ink-muted);
+        max-inline-size: 56ch;
+      }
+
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        align-items: center;
+        margin-block-end: 1.5rem;
+      }
+
+      .demo-note {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.65rem 1.1rem;
+        padding: 0.85rem 1.1rem;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 0.92rem;
+        color: var(--ink-muted);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .demo-note strong {
+        color: var(--cypress);
+      }
+
+      .pass-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.15rem 0.6rem;
+        border-radius: 8px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border-strong);
+        color: var(--cypress-deep);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      .hero-stage {
+        position: relative;
+        border-radius: var(--radius-lg);
+        background: var(--cypress);
+        padding: 0.75rem;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .window-chrome {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.25rem 0.55rem 0.65rem;
+        color: var(--ink-on-dark-muted);
+        font-size: 0.82rem;
+      }
+
+      .window-dots {
+        display: inline-flex;
+        gap: 0.4rem;
+      }
+
+      .window-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      .hero-stage img {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      /* Proof strip */
+      .proof-strip {
+        margin-block: 0.5rem 4rem;
+        background: var(--cypress);
+        color: var(--ink-on-dark);
+        border-radius: var(--radius-lg);
+        padding: 1.8rem 2rem;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.5rem;
+        box-shadow: var(--shadow-md);
+      }
+
+      .proof-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .proof-item strong {
+        font-size: 1.55rem;
+        font-weight: 800;
+        line-height: 1.25;
+        color: #ffffff;
+      }
+
+      .proof-item span {
+        font-size: 0.92rem;
+        color: var(--ink-on-dark-muted);
+      }
+
+      /* Sections */
+      section.block {
+        padding-block: 3.5rem;
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem 2rem;
+        margin-block-end: 2.2rem;
+      }
+
+      .section-head h2 {
+        margin: 0 0 0.45rem;
+        font-size: clamp(1.6rem, 2.7vw, 2.25rem);
+        font-weight: 800;
+        line-height: 1.3;
+        color: var(--cypress-deep);
+      }
+
+      .section-head p {
+        margin: 0;
+        max-inline-size: 62ch;
+        color: var(--ink-muted);
+        font-size: 1.03rem;
+      }
+
+      /* Editorial feature rows (asymmetric alternating split, not repetitive icon-card grids) */
+      .pillars {
+        display: flex;
+        flex-direction: column;
+        gap: 1.4rem;
+      }
+
+      .pillar-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+        gap: 2rem;
+        align-items: center;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 1.75rem;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .pillar-row.reverse {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      }
+
+      .pillar-row.reverse .pillar-copy {
+        order: 2;
+      }
+
+      .pillar-copy h3 {
+        margin: 0 0 0.65rem;
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--cypress-deep);
+      }
+
+      .pillar-copy p {
+        margin: 0 0 1.1rem;
+        color: var(--ink-muted);
+        font-size: 1rem;
+      }
+
+      .pillar-points {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+
+      .pillar-points li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.55rem;
+        font-size: 0.95rem;
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .pillar-points svg {
+        flex-shrink: 0;
+        margin-block-start: 0.3rem;
+        color: var(--teal);
+      }
+
+      .shot-trigger {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 1px solid var(--border-strong);
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--surface-soft);
+        cursor: zoom-in;
+        box-shadow: var(--shadow-sm);
+        transition: box-shadow 180ms ease, transform 180ms ease;
+      }
+
+      .shot-trigger:hover {
+        box-shadow: var(--shadow-md);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .shot-trigger:hover {
+          transform: translateY(-2px);
+        }
+      }
+
+      .shot-trigger img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        object-position: top;
+      }
+
+      /* Full gallery strip */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+
+      .gallery-item {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+
+      .gallery-item figcaption {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        padding-inline: 0.25rem;
+      }
+
+      .gallery-item figcaption strong {
+        font-size: 1.05rem;
+        color: var(--cypress-deep);
+      }
+
+      .gallery-item figcaption span {
+        font-size: 0.92rem;
+        color: var(--ink-muted);
+      }
+
+      /* Architecture & Security table section */
+      .spec-panel {
+        background: var(--cypress-deep);
+        color: var(--ink-on-dark);
+        border-radius: var(--radius-lg);
+        padding: 2.5rem;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .spec-panel h2 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+        color: #ffffff;
+      }
+
+      .spec-panel .spec-intro {
+        margin: 0 0 2rem;
+        color: var(--ink-on-dark-muted);
+        max-inline-size: 66ch;
+      }
+
+      .spec-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem 2.2rem;
+        border-block-start: 1px solid rgba(255, 255, 255, 0.14);
+        padding-block-start: 1.75rem;
+      }
+
+      .spec-row {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding-block-end: 1.1rem;
+        border-block-end: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .spec-row dt {
+        font-weight: 800;
+        font-size: 1.05rem;
+        color: #ffffff;
+      }
+
+      .spec-row dd {
+        margin: 0;
+        font-size: 0.94rem;
+        color: var(--ink-on-dark-muted);
+      }
+
+      /* Final CTA banner */
+      .cta-banner {
+        margin-block: 3.5rem 2rem;
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        padding: 2.5rem 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        box-shadow: var(--shadow-md);
+      }
+
+      .cta-banner h2 {
+        margin: 0 0 0.35rem;
+        font-size: 1.65rem;
+        color: var(--cypress-deep);
+      }
+
+      .cta-banner p {
+        margin: 0;
+        color: var(--ink-muted);
+        max-inline-size: 56ch;
+      }
+
+      /* Footer */
+      footer {
+        padding-block: 2rem 3rem;
+        border-block-start: 1px solid var(--border);
+        color: var(--ink-muted);
+        font-size: 0.92rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      /* Native Lightbox Dialog (Modern Web Guidance) */
+      dialog.lightbox {
+        width: min(1180px, calc(100vw - 2rem));
+        max-height: calc(100dvh - 2rem);
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 18px;
+        background: var(--cypress-deep);
+        color: var(--ink-on-dark);
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+      }
+
+      dialog.lightbox:modal {
+        overscroll-behavior: contain;
+      }
+
+      dialog.lightbox::backdrop {
+        background: rgba(8, 22, 20, 0.82);
+        overflow: hidden;
+        overscroll-behavior: contain;
+      }
+
+      .lightbox-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem 1.25rem;
+        border-block-end: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .lightbox-head h1 {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .lightbox-close {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        padding: 0.4rem 0.9rem;
+        font-family: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .lightbox-close:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      .lightbox-body {
+        padding: 1rem;
+        overflow: auto;
+        max-height: calc(100dvh - 7rem);
+      }
+
+      .lightbox-body img {
+        width: 100%;
+        border-radius: 12px;
+      }
+
+      @media (max-width: 960px) {
+        .hero-grid,
+        .pillar-row,
+        .pillar-row.reverse,
+        .spec-list {
+          grid-template-columns: 1fr;
+        }
+        .pillar-row.reverse .pillar-copy {
+          order: 0;
+        }
+        .proof-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .gallery-grid,
+        .proof-strip {
+          grid-template-columns: 1fr;
+        }
+        .wrap {
+          width: min(1180px, 100% - 1.5rem);
+        }
+        .spec-panel,
+        .cta-banner {
+          padding: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">انتقال إلى المحتوى الرئيسي</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="#top">
+          <img src="./favicon.svg" alt="" width="36" height="36" />
+          <span>Mo-ERP</span>
+        </a>
+
+        <nav class="nav-links" aria-label="التنقل الرئيسي">
+          <a href="#strengths">نقاط القوة</a>
+          <a href="#screens">شاشات النظام</a>
+          <a href="#architecture">المعمارية والأمان</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/Mohamedredaaa/mo-erp-showcase"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a class="btn btn-primary" href="./demo/">جرّب الديمو الحي</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section id="top" class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <h1>نظام المحاسبة ونقاط البيع الذي لا يتوقف عند انقطاع الإنترنت</h1>
+            <p class="hero-lead">
+              <strong>Mo-ERP</strong> تطبيق سطح مكتب احترافي لنظام Windows لإدارة المبيعات والمخزون والخزينة والأقساط وتعدد الفروع والشركات — يجمع بين سرعة الكاشير الأوفلاين، المزامنة التلقائية مع MySQL، الفاتورة الضريبية (ZATCA Phase-1 QR)، والطباعة الصامتة لـ 3 طابعات.
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn btn-primary btn-lg" href="./demo/">
+                تشغيل الديمو التفاعلي الآن
+              </a>
+              <a class="btn btn-secondary btn-lg" href="#screens">
+                استعراض الشاشات
+              </a>
+            </div>
+
+            <div class="demo-note">
+              <span><strong>بيئة تجربة حية في المتصفح:</strong> افتح التطبيق فوراً ببيانات تجريبية كاملة دون تثبيت.</span>
+              <span>كلمة المرور للديمو: <code class="pass-chip ltr">1234</code></span>
+            </div>
+          </div>
+
+          <div class="hero-stage">
+            <div class="window-chrome">
+              <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="ltr">Mo-ERP Desktop · Multi-Branch Analytics</span>
+            </div>
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="./screenshots/01-dashboard.png"
+              data-lightbox-title="لوحة التحكم التنفيذية ومقارنة الفروع"
+              aria-label="تكبير صورة لوحة التحكم التنفيذية"
+            >
+              <img
+                src="./screenshots/01-dashboard.png"
+                alt="لوحة التحكم التنفيذية لنظام Mo-ERP ومؤشرات المبيعات والفروع"
+                width="1440"
+                height="900"
+                fetchpriority="high"
+              />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <div class="proof-strip" aria-label="أرقام ومؤشرات تقنية للنظام">
+          <div class="proof-item">
+            <strong class="tnum"><bdi class="ltr">Offline-First</bdi></strong>
+            <span>بيع وطباعة مستمرة مع طابور <bdi class="ltr">AES-256-GCM</bdi> ومزامنة تلقائية</span>
+          </div>
+          <div class="proof-item">
+            <strong class="tnum">16 + 4 جداول</strong>
+            <span>توافق كامل مع قاعدة بيانات سهل <bdi class="ltr">ERP</bdi> + جداول الأمان والمزامنة</span>
+          </div>
+          <div class="proof-item">
+            <strong class="tnum">3 طابعات صامتة</strong>
+            <span>ربط ذكي مستقل لـ <bdi class="ltr">A4</bdi> وريسيت <bdi class="ltr">80mm</bdi> وملصقات الباركود</span>
+          </div>
+          <div class="proof-item">
+            <strong class="tnum">77 / 77 اختبار</strong>
+            <span>اختبارات تزامن <bdi class="ltr">MySQL</bdi> حي وأوفلاين وتطابق <bdi class="ltr">Rust + Tauri v2</bdi></span>
+          </div>
+        </div>
+      </div>
+
+      <section id="strengths" class="block">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>نقاط القوة المصممة لبيئة العمل الحقيقية</h2>
+              <p>
+                كل ميزة مبنية لحل مشكلة تشغيلية يومية في السوبرماركت والشركات متعددة الفروع، بدون تعقيد أو اعتماد قاتل على استقرار الشبكة.
+              </p>
+            </div>
+          </div>
+
+          <div class="pillars">
+            <article class="pillar-row">
+              <div class="pillar-copy">
+                <h3>نقطة بيع سريعة تعمل أوفلاين وتزامن تلقائياً</h3>
+                <p>
+                  عند انقطاع الإنترنت أو خادم MySQL، يستمر الكاشير في إصدار الفواتير والمرتجعات والطباعة الحرارية دون أي تعطيل، وتُرفع العمليات بالترتيب فور عودة الاتصال.
+                </p>
+                <ul class="pillar-points">
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>دعم قارئ الباركود، باركود الميزان الإلكتروني، الوحدات المتعددة، واختصارات لوحة المفاتيح (<bdi class="ltr">F2 / F9 / Ctrl+S</bdi>).</span>
+                  </li>
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>حماية ضد تكرار الفواتير عبر <bdi class="ltr">sync_tx_log (UNIQUE client_tx_id)</bdi> وعزل العمليات المتعارضة في لوحة المزامنة.</span>
+                  </li>
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>معاملات <bdi class="ltr">MySQL ACID (FOR UPDATE)</bdi> لضمان تعدد الكاشيرات المتزامن على نفس الفرع بأمان تام.</span>
+                  </li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                class="shot-trigger"
+                data-lightbox-src="./screenshots/02-pos-invoice.png"
+                data-lightbox-title="شاشة نقطة البيع والفاتورة الذكية"
+                aria-label="تكبير صورة شاشة نقطة البيع"
+              >
+                <img
+                  src="./screenshots/02-pos-invoice.png"
+                  alt="محرر الفواتير ونقطة البيع في Mo-ERP مع حساب الضريبة والباقي"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                />
+              </button>
+            </article>
+
+            <article class="pillar-row reverse">
+              <div class="pillar-copy">
+                <h3>تحليلات مستقلة لكل فرع و12 تقريراً مالياً فورياً</h3>
+                <p>
+                  مخزون مستقل تماماً لكل فرع، مع لوحة مقارنة موحدة للإدارة تتابع المبيعات وتكلفة البضاعة وصافي الربح والهوامش وأداء الكاشيرات لحظة بلحظة.
+                </p>
+                <ul class="pillar-points">
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>مقارنة مباشرة بين الفروع: صافي المبيعات، التكلفة، الربح، هامش الربح، متوسط الفاتورة، وقيمة المخزون.</span>
+                  </li>
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>صلاحيات فرع وخزينة صارمة في <bdi class="ltr">Main Process</bdi> تمنع أي مستخدم من الوصول لبيانات فرع غير مصرح له به.</span>
+                  </li>
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>تصدير فوري إلى <bdi class="ltr">Excel / CSV</bdi> مع تقارير الأرباح والخسائر والضريبة وكشف الحساب وجرد النواقص.</span>
+                  </li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                class="shot-trigger"
+                data-lightbox-src="./screenshots/04-branch-reports.png"
+                data-lightbox-title="تحليلات الفروع والتقارير المالية"
+                aria-label="تكبير صورة تحليلات الفروع والتقارير المالية"
+              >
+                <img
+                  src="./screenshots/04-branch-reports.png"
+                  alt="تقرير مقارنة أداء الفروع والتقارير المالية الـ 12 في Mo-ERP"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                />
+              </button>
+            </article>
+
+            <article class="pillar-row">
+              <div class="pillar-copy">
+                <h3>فاتورة ضريبية ZATCA Phase-1 وطباعة صامتة ذكية</h3>
+                <p>
+                  إصدار فواتير ضريبية مبسطة وضريبية كاملة بتشفير <bdi class="ltr">TLV Base64 QR</bdi> مطابق بايت-ببايت مع تفقيط تلقائي بالعربية وتخطيط جاهز للطباعة على <bdi class="ltr">A4</bdi> أو ريسيت <bdi class="ltr">80mm</bdi>.
+                </p>
+                <ul class="pillar-points">
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>ربط صامت تلقائي لـ 3 أدوار طابعات: فواتير <bdi class="ltr">A4</bdi>، ريسيت <bdi class="ltr">80mm</bdi>، وملصقات الباركود.</span>
+                  </li>
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>فحص حالة الطابعة عبر نظام ويندوز (<bdi class="ltr">Win32_Printer</bdi>) للتنبيه الفوري عند انفصالها أو إيقافها.</span>
+                  </li>
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>استوديو باركود مدمج (<bdi class="ltr">Code-128B / EAN-13</bdi>) بـ 21 إعداداً لتخصيص ملصقات الأصناف.</span>
+                  </li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                class="shot-trigger"
+                data-lightbox-src="./screenshots/03-zatca-invoice-print.png"
+                data-lightbox-title="الفاتورة الضريبية المبسطة ورمز ZATCA Phase-1 QR"
+                aria-label="تكبير صورة الفاتورة الضريبية المبسطة"
+              >
+                <img
+                  src="./screenshots/03-zatca-invoice-print.png"
+                  alt="معاينة طباعة فاتورة ضريبية مبسطة مع رمز ZATCA QR والتفقيط"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                />
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="screens" class="block">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>جولة في باقي شاشات النظام</h2>
+              <p>اضغط على أي شاشة لتكبيرها ومشاهدة التفاصيل الكاملة للواجهة العربية المصممة بمعيار تباين WCAG AA.</p>
+            </div>
+            <a class="btn btn-primary" href="./demo/">افتح النسخة التفاعلية</a>
+          </div>
+
+          <div class="gallery-grid">
+            <figure class="gallery-item">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-lightbox-src="./screenshots/05-inventory-items.png"
+                data-lightbox-title="إدارة المخزون متعدد المخازن والوحدات"
+                aria-label="تكبير شاشة إدارة المخزون"
+              >
+                <img
+                  src="./screenshots/05-inventory-items.png"
+                  alt="شاشة الأصناف والمخزون متعدد المستودعات و4 شرائح أسعار"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                />
+              </button>
+              <figcaption>
+                <strong>المخزون متعدد المستودعات والوحدات</strong>
+                <span>متوسط تكلفة مرجح، 4 شرائح تسعير، حد إعادة الطلب، تتبع السيريال والصلاحية، وتحويلات بين المخازن.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-lightbox-src="./screenshots/06-treasury-cheques.png"
+                data-lightbox-title="الخزينة والبنوك وعمولات مدى وفيزا والشيكات"
+                aria-label="تكبير شاشة الخزينة والبنوك"
+              >
+                <img
+                  src="./screenshots/06-treasury-cheques.png"
+                  alt="شاشة الخزينة والبنوك والشيكات وسندات القبض والصرف"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                />
+              </button>
+              <figcaption>
+                <strong>الخزينة والبنوك وبوابات الدفع والشيكات</strong>
+                <span>سندات قبض وصرف وتحويلات، خصم عمولات مدى/فيزا تلقائياً، متابعة الشيكات التجارية، وقيود يومية سريعة.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-lightbox-src="./screenshots/07-settings-mysql.png"
+                data-lightbox-title="إعدادات الشركة وربط MySQL المحلي والشبكي والسحابي"
+                aria-label="تكبير شاشة إعدادات الشركة وMySQL"
+              >
+                <img
+                  src="./screenshots/07-settings-mysql.png"
+                  alt="شاشة إعدادات الهوية الضريبية والترقية إلى MySQL والنسخ الاحتياطي"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                />
+              </button>
+              <figcaption>
+                <strong>ملفات شركات متعددة وربط MySQL السحابي والمحلي</strong>
+                <span>ترقية بضغطة زر من الخزنة المحلية إلى MySQL، ربط أجهزة الشبكة خلال 30 ثانية، و14 نسخة احتياطية مشفرة.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-lightbox-src="./screenshots/08-login-multicompany.png"
+                data-lightbox-title="شاشة تسجيل الدخول متعددة الشركات والصلاحيات"
+                aria-label="تكبير شاشة تسجيل الدخول"
+              >
+                <img
+                  src="./screenshots/08-login-multicompany.png"
+                  alt="شاشة تسجيل الدخول الآمنة متعددة الشركات في Mo-ERP"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                />
+              </button>
+              <figcaption>
+                <strong>تسجيل دخول آمن وتبديل فوري بين الشركات</strong>
+                <span>عزل تام لبيانات كل شركة، حماية برقم سري رئيسي لمحطة العمل، وقفل تلقائي ضد محاولات التخمين.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="block">
+        <div class="wrap">
+          <div class="spec-panel">
+            <h2>الهندسة المعمارية والأمان ونظام التراخيص</h2>
+            <p class="spec-intro">
+              صُمم Mo-ERP بمعمارية معزولة تفصل تماماً بين واجهة العرض وبين طبقة البيانات والتشفير في نظام ويندوز، مع أداة مستقلة لإصدار التراخيص مبنية بـ <bdi class="ltr">Rust + Tauri v2</bdi>.
+            </p>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>تشفير مزدوج للبيانات والاعتمادات</dt>
+                <dd>
+                  عزل تام لكلمات مرور MySQL وشهادات TLS داخل <bdi class="ltr">Main Process</bdi> مع حفظ المفاتيح عبر <bdi class="ltr">Windows DPAPI + AES-256-GCM</bdi>، ومنع تسرب أي أسرار إلى الواجهة.
+                </dd>
+              </div>
+              <div class="spec-row">
+                <dt>حماية المصادقة وسجل التدقيق</dt>
+                <dd>
+                  تجزئة كلمات المرور بـ <bdi class="ltr">scrypt + timingSafeEqual</bdi>، قفل تلقائي بعد 5 محاولات خاطئة لمدة 15 دقيقة، واستعلامات SQL مؤمّنة 100% ضد الحقن.
+                </dd>
+              </div>
+              <div class="spec-row">
+                <dt>تراخيص أوفلاين بتوقيع Ed25519 + License Studio</dt>
+                <dd>
+                  تراخيص مرتبطة ببصمة الجهاز تعمل 100% بدون خادم مع كشف التلاعب بالتاريخ ووضع سماح للقراءة فقط، وتطبيق مستقل للمالك مبني بـ <bdi class="ltr">Rust + Tauri v2</bdi>.
+                </dd>
+              </div>
+              <div class="spec-row">
+                <dt>نسخ احتياطي دوّار (14 نسخة مشفرة)</dt>
+                <dd>
+                  نسخ تلقائية مشفرة ومحققّة بـ <bdi class="ltr">SHA-256</bdi> عند الإغلاق وبشكل دوري وقبل أي استعادة أو ترحيل بيانات، مع إمكانية حفظ نسخة ثانوية على فلاشة أو مجلد سحابي.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <div class="cta-banner">
+          <div>
+            <h2>جاهز لتجربة Mo-ERP بنفسك؟</h2>
+            <p>
+              افتح النسخة التفاعلية الآن في المتصفح وجرّب شاشات الكاشير والفواتير والمخزون والتقارير والطباعة ببيانات واقعية (كلمة المرور: <code class="pass-chip ltr">1234</code>).
+            </p>
+          </div>
+          <div class="nav-actions">
+            <a class="btn btn-primary btn-lg" href="./demo/">فتح الديمو التفاعلي</a>
+            <a
+              class="btn btn-secondary btn-lg"
+              href="https://github.com/Mohamedredaaa/mo-erp-showcase"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              صفحة المشروع على GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span><strong>Mo-ERP</strong> — نظام محاسبة ومخزون ونقاط بيع لسطح المكتب (معرض الأعمال)</span>
+        <span>تطوير <a href="https://github.com/Mohamedredaaa" target="_blank" rel="noopener noreferrer"><strong>Mohamed Reda</strong></a></span>
+      </div>
+    </footer>
+
+    <dialog id="shot-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+      <div class="lightbox-head">
+        <h1 id="lightbox-title">معاينة الشاشة</h1>
+        <form method="dialog">
+          <button type="submit" class="lightbox-close" autofocus>إغلاق (Esc)</button>
+        </form>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" alt="" hidden />
+      </div>
+    </dialog>
+
+    <script>
+      const lightbox = document.getElementById("shot-lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxTitle = document.getElementById("lightbox-title");
+
+      document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const src = btn.getAttribute("data-lightbox-src") || "";
+          const title = btn.getAttribute("data-lightbox-title") || "معاينة الشاشة";
+          lightboxImg.hidden = false;
+          lightboxImg.src = src;
+          lightboxImg.alt = title;
+          lightboxTitle.textContent = title;
+          lightbox.showModal();
+        });
+      });
+
+      // Fallback light-dismiss for browsers without native closedby="any"
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const isOutside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return (
+            e.clientX < r.left ||
+            e.clientX > r.right ||
+            e.clientY < r.top ||
+            e.clientY > r.bottom
+          );
+        };
+        let pressedOutside = false;
+        lightbox.addEventListener("pointerdown", (e) => {
+          pressedOutside = isOutside(e, lightbox);
+        });
+        lightbox.addEventListener("pointerup", (e) => {
+          if (pressedOutside && isOutside(e, lightbox)) lightbox.close();
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="moErpBgGlow" cx="82%" cy="16%" r="85%">
+      <stop offset="0%" stop-color="#196B5F"/>
+      <stop offset="52%" stop-color="#0D3832"/>
+      <stop offset="100%" stop-color="#08201D"/>
+    </radialGradient>
+    <linearGradient id="moErpRim" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EE7D2" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#145A50" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#moErpBgGlow)"/>
+  <rect x="10" y="10" width="108" height="108" rx="24" stroke="url(#moErpRim)" stroke-width="1.25"/>
+  <polygon points="32,42 46,59 46,94 32,94" fill="#F5FAF9"/>
+  <polygon points="96,42 82,59 82,94 96,94" fill="#F5FAF9"/>
+  <polygon points="32,42 46,59 46,65 32,46" fill="#CBDCD9"/>
+  <polygon points="96,42 82,59 82,65 96,46" fill="#CBDCD9"/>
+  <polygon points="32,42 46,34 46,59" fill="#B5EBE0"/>
+  <polygon points="96,42 82,34 82,59" fill="#A9E2D7"/>
+  <polygon points="46,34 64,56 64,81 46,59" fill="#53CBB5"/>
+  <polygon points="82,34 64,56 64,81 82,59" fill="#3BA492"/>
+</svg>
