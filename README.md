@@ -221,7 +221,7 @@ flowchart LR
 
 ## Contact
 
-- **WhatsApp:** [+966541688578](https://wa.me/966541688578)
+- **WhatsApp:** [Chat on WhatsApp](https://wa.me/966541688578)
 - **Email:** [moamer.work@gmail.com](mailto:moamer.work@gmail.com)
 - **LinkedIn:** [Mohamed Amer](https://www.linkedin.com/in/mohamed-amer-2b5754190/)
 - **GitHub:** [@Mohamedredaaa](https://github.com/Mohamedredaaa)
