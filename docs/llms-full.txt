@@ -1,0 +1,46 @@
+# Mo-ERP — Complete Technical, Architectural & Functional Reference (`llms-full.txt`)
+
+## 1. Identity & Authoritative Links
+- **Product Name:** Mo-ERP (مو إي آر بي)
+- **Category:** Windows x64 Desktop ERP, POS, Inventory, Accounting & ZATCA Phase-1 E-Invoicing Software
+- **Developer:** Eng. Mohamed Reda (`Mohamedredaaa`)
+- **Showcase Page (Arabic RTL + English LTR):** https://mohamedredaaa.github.io/mo-erp-showcase/
+- **Interactive Live Browser Demo:** https://mohamedredaaa.github.io/mo-erp-showcase/demo/ (Sandbox Login Password: `1234`)
+- **Public Showcase Repository:** https://github.com/Mohamedredaaa/mo-erp-showcase
+- **Distribution Policy:** Core desktop source code and Windows `.exe` installers are proprietary and kept private; the public showcase provides real screenshots, technical architecture, and a full interactive browser sandbox.
+
+## 2. Core Functional Modules
+1. **Executive Multi-Branch Dashboard:** Real-time daily sales, monthly net profit, treasury & bank balances, customer receivables, independent branch performance summary, 7-day sales velocity chart, and quick cashier actions.
+2. **Smart POS & Invoice Editor:** Sales, returns, quotes, purchases, purchase returns, warehouse adjustments, and inter-branch stock transfers. Features barcode & weighing-scale scanning (`21xxxxxwwwwwc`), multi-unit pricing (up to 4 price tiers + 3 secondary units), split payments (cash + Mada/Visa), cash change calculator, serial/expiry tracking, and keyboard shortcuts (`F2`, `F9`, `Ctrl+S`, `Ctrl+K`, `Ctrl+L`).
+3. **VAT-Inclusive Pricing & ZATCA Phase-1 QR:** VAT-inclusive by default (customizable in Settings or per invoice). Entering `150.00` at 15% VAT keeps the final payable total `150.00` and automatically extracts `130.43` taxable net + `19.57` VAT, encodes TLV Base64 QR (Tags 1–5), prints Arabic amount-in-words (Tafqeet), and includes a built-in QR decoder/inspector.
+4. **Multi-Warehouse Inventory & Barcode Studio:** Independent stock balances per branch/warehouse, chronological weighted average cost replay, reorder alerts, item movement ledger, and an integrated Code-128B / EAN-13 SVG Barcode Studio with 21 configurable sticker settings.
+5. **Treasury, Banks, Payment Gateways & Cheques:** Multi-cashbox & bank tracking with automatic Mada/Visa gateway fee calculation, receipts, disbursements, internal transfers, commercial cheque tracking, and fast multi-row daily entries.
+6. **Accounts & Installments:** Customer, supplier, and salesman ledgers, itemized account statements, credit limit enforcement, and installment contracts with payment schedules.
+7. **Multi-Branch Analytics & 12 Financial Reports:** Side-by-side branch comparison (net sales, COGS, net profit, margin %, average ticket, stock valuation, top items, cashier breakdown), Profit & Loss, VAT report, inventory valuation, slow-moving/low-stock alerts, and Excel/CSV export.
+8. **Multi-Company & Deployment Flexibility:** Start immediately on an encrypted local vault (`AES-256-GCM`) with zero external server, promote with 1 click to LAN or Cloud TLS 1.2+ MySQL (20 ACID relational tables: 16 core ERP + 4 security/sync), and pair LAN cashier devices in 30 seconds via encrypted `MOERP-CONN1` tokens + 6-digit PIN.
+
+## 3. Offline-First & Multi-Cashier Concurrency Architecture
+- **Multi-Cashier Concurrency:** MySQL ACID transactions (`SELECT ... FOR UPDATE`) serialize simultaneous sales across multiple cashier PCs in the same branch without stock corruption or duplicate numbering.
+- **Offline Continuity:** If LAN or cloud MySQL becomes unreachable, `ResilientMysqlRepository` automatically queues POS sales, returns, and receipts into an AES-256-GCM encrypted FIFO outbox on disk while serving reads from an encrypted local snapshot.
+- **Idempotent Auto-Sync:** Upon reconnection, queued mutations replay in FIFO order protected by `sync_tx_log` (`UNIQUE client_tx_id`). Poison-pill failures are quarantined so healthy sales never block, and negative-stock conflicts surface clearly in `SyncStatusDrawer`.
+
+## 4. Security, Backups & Offline Licensing
+- **Hardened Electron Runtime:** `sandbox: true`, `contextIsolation: true`, strict CSP, typed preload bridge, sender-frame origin verification, runtime payload validators, and zero secrets exposed to the renderer process.
+- **Credential & Auth Hardening:** Master keys wrapped via Windows DPAPI (`safeStorage.*Async`), `AES-256-GCM` encryption at rest, `crypto.scrypt` (`N=16384, r=8, p=1`) + `crypto.timingSafeEqual`, 5-attempt / 15-minute brute-force lockout, and 100% parameterized SQL.
+- **14-Copy Rolling Encrypted Backups:** Automatic SHA-256 verified encrypted `.moerp-backup` snapshots on shutdown, on schedule, and before restores/migrations, supporting optional secondary USB/cloud folders.
+- **Offline Ed25519 Licensing + Rust/Tauri v2 Studio:** Hardware-bound Ed25519 tokens (`MOERP1`) verified 100% offline with monotonic clock-tamper defense and read-only grace mode on expiry, issued by a companion native **Rust + Tauri v2** License Studio.
+
+## 5. Verification & Engineering Quality
+- **TypeScript:** Strict zero-error compilation (`0` errors, zero `any`) across Renderer, Electron Main, and License Studio.
+- **Automated Tests:** `80 / 80` passing tests covering live MySQL 5.7 concurrency, offline POS outbox survival & auto-sync, VAT-inclusive accounting & cost extraction, branch RBAC isolation, backup tamper rejection, silent printer decision logic, and Rust + Tauri v2 cryptographic parity.
+- **UI & Accessibility:** Native Arabic RTL (`Cypress & Alabaster` design system, self-hosted Tajawal), WCAG AA contrast, native `<dialog>` accessibility, and 0 audit findings across all 10 live screens.
+
+## 6. Frequently Asked Questions
+- **Q: Does Mo-ERP keep working if the internet disconnects?**
+  A: Yes. Cashiers continue selling, issuing returns, and printing 80mm receipts offline; operations queue encrypted (`AES-256-GCM`) and sync automatically in FIFO order when internet or LAN returns.
+- **Q: How does Mo-ERP handle VAT-inclusive pricing?**
+  A: Prices are VAT-inclusive by default (configurable in Settings or per invoice). Entering `150` at 15% VAT keeps the payable total `150.00` and automatically extracts `130.43` net and `19.57` VAT for both receipts and ZATCA Phase-1 QR codes.
+- **Q: Can each branch have independent inventory and analytics?**
+  A: Yes. Each branch/warehouse has independent stock balances, cashboxes, user permissions (branch RBAC), and dedicated profit/margin/cashier comparison reports.
+- **Q: How can I try Mo-ERP right now?**
+  A: Visit https://mohamedredaaa.github.io/mo-erp-showcase/demo/ and sign in with password `1234` directly in your browser.

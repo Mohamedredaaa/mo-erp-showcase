@@ -1,0 +1,27 @@
+{
+  "name": "Mo-ERP — نظام محاسبة ونقاط بيع ومخزون متعدد الفروع",
+  "short_name": "Mo-ERP",
+  "description": "Offline-First Multi-Branch Windows Desktop ERP, POS, Inventory, Treasury & ZATCA Phase-1 QR Invoicing Suite with Live Interactive Browser Demo.",
+  "start_url": "/mo-erp-showcase/",
+  "scope": "/mo-erp-showcase/",
+  "display": "standalone",
+  "background_color": "#0d322d",
+  "theme_color": "#0d322d",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "/mo-erp-showcase/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/mo-erp-showcase/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://mohamedredaaa.github.io/mo-erp-showcase/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamedredaaa.github.io/mo-erp-showcase/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedredaaa.github.io/mo-erp-showcase/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedredaaa.github.io/mo-erp-showcase/" />
+    <image:image>
+      <image:loc>https://mohamedredaaa.github.io/mo-erp-showcase/screenshots/01-dashboard.png</image:loc>
+      <image:title>Mo-ERP Executive Multi-Branch Dashboard</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mohamedredaaa.github.io/mo-erp-showcase/screenshots/02-pos-invoice.png</image:loc>
+      <image:title>Mo-ERP Smart POS and Invoice Editor</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mohamedredaaa.github.io/mo-erp-showcase/screenshots/03-zatca-invoice-print.png</image:loc>
+      <image:title>Mo-ERP ZATCA Phase-1 Simplified Tax Invoice and QR Code</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mohamedredaaa.github.io/mo-erp-showcase/screenshots/04-branch-reports.png</image:loc>
+      <image:title>Mo-ERP Multi-Branch Analytics and 12 Financial Reports</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mohamedredaaa.github.io/mo-erp-showcase/demo/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+</urlset>

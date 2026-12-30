@@ -4,15 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0d322d" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Mohamed Reda (Mohamedredaaa)" />
+    <meta name="application-name" content="Mo-ERP" />
+    <meta
+      name="keywords"
+      content="Mo-ERP, نظام محاسبة, برنامج كاشير, نقاط بيع أوفلاين, برنامج مخازن وحسابات, نظام ERP متعدد الفروع, فاتورة إلكترونية ZATCA QR, طباعة صامتة 80mm, Offline-First POS, Windows Desktop ERP, MySQL ACID ERP, Mohamed Reda, Mohamedredaaa"
+    />
     <title>Mo-ERP — نظام محاسبة ونقاط بيع ومخزون متعدد الفروع لسطح المكتب</title>
     <meta
       name="description"
-      content="Mo-ERP — نظام سطح مكتب احترافي لنظام ويندوز للمحاسبة والمخزون ونقاط البيع وتعدد الفروع. يعمل أوفلاين ويزامن تلقائياً مع MySQL ويدعم ZATCA Phase-1 QR والطباعة الصامتة وتراخيص Ed25519."
+      content="Mo-ERP — نظام سطح مكتب احترافي لنظام ويندوز للمحاسبة والمخزون ونقاط البيع وتعدد الفروع. يعمل أوفلاين ويزامن تلقائياً مع MySQL ويدعم التسعير شامل الضريبة وZATCA Phase-1 QR والطباعة الصامتة وتراخيص Ed25519 مع ديمو تفاعلي أونلاين."
     />
-    <meta property="og:title" content="Mo-ERP — Offline-First Multi-Branch Desktop ERP & POS" />
+    <link rel="canonical" href="https://mohamedredaaa.github.io/mo-erp-showcase/" />
+    <link rel="alternate" hreflang="ar" href="https://mohamedredaaa.github.io/mo-erp-showcase/" />
+    <link rel="alternate" hreflang="en" href="https://mohamedredaaa.github.io/mo-erp-showcase/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://mohamedredaaa.github.io/mo-erp-showcase/" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-512.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta property="og:site_name" content="Mo-ERP" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Mo-ERP — نظام محاسبة ونقاط بيع ومخزون متعدد الفروع (أوفلاين + ديمو حي)" />
     <meta
       property="og:description"
-      content="استعرض شاشات Mo-ERP الحقيقية وجرّب الديمو التفاعلي مباشرة في المتصفح (كلمة المرور: 1234)."
+      content="استعرض شاشات Mo-ERP الحقيقية ومعماريته الهندسية وجرّب الديمو التفاعلي مباشرة في المتصفح (كلمة المرور: 1234)."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mohamedredaaa.github.io/mo-erp-showcase/" />
@@ -20,7 +37,113 @@
       property="og:image"
       content="https://mohamedredaaa.github.io/mo-erp-showcase/screenshots/01-dashboard.png"
     />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:image:alt" content="Mo-ERP Executive Multi-Branch Dashboard Screenshot" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mo-ERP — Offline-First Multi-Branch Desktop ERP &amp; POS" />
+    <meta
+      name="twitter:description"
+      content="Windows Desktop ERP &amp; POS with offline AES-256-GCM auto-sync, MySQL ACID, VAT-inclusive ZATCA QR, 3-role silent printing, and live browser demo."
+    />
+    <meta
+      name="twitter:image"
+      content="https://mohamedredaaa.github.io/mo-erp-showcase/screenshots/01-dashboard.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://mohamedredaaa.github.io/mo-erp-showcase/#website",
+            "url": "https://mohamedredaaa.github.io/mo-erp-showcase/",
+            "name": "Mo-ERP Showcase",
+            "alternateName": ["Mo-ERP", "مو إي آر بي"],
+            "inLanguage": ["ar", "en"],
+            "author": { "@id": "https://mohamedredaaa.github.io/mo-erp-showcase/#author" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://mohamedredaaa.github.io/mo-erp-showcase/#author",
+            "name": "Mohamed Reda",
+            "alternateName": "Mohamedredaaa",
+            "url": "https://github.com/Mohamedredaaa",
+            "sameAs": [
+              "https://github.com/Mohamedredaaa",
+              "https://github.com/Mohamedredaaa/mo-erp-showcase"
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://mohamedredaaa.github.io/mo-erp-showcase/#app",
+            "name": "Mo-ERP",
+            "alternateName": "مو إي آر بي — نظام محاسبة ونقاط بيع ومخزون",
+            "applicationCategory": "BusinessApplication",
+            "applicationSubCategory": "ERP, POS, Inventory & Accounting",
+            "operatingSystem": "Windows 10, Windows 11 (x64)",
+            "softwareVersion": "1.0.0",
+            "inLanguage": ["ar", "en"],
+            "url": "https://mohamedredaaa.github.io/mo-erp-showcase/",
+            "sameAs": "https://github.com/Mohamedredaaa/mo-erp-showcase",
+            "screenshot": [
+              "https://mohamedredaaa.github.io/mo-erp-showcase/screenshots/01-dashboard.png",
+              "https://mohamedredaaa.github.io/mo-erp-showcase/screenshots/02-pos-invoice.png",
+              "https://mohamedredaaa.github.io/mo-erp-showcase/screenshots/03-zatca-invoice-print.png",
+              "https://mohamedredaaa.github.io/mo-erp-showcase/screenshots/04-branch-reports.png"
+            ],
+            "description": "Offline-First Multi-Branch Windows Desktop ERP, POS & Accounting Suite with AES-256-GCM FIFO auto-sync, MySQL ACID transactions, VAT-inclusive ZATCA Phase-1 QR invoicing, 3-role silent printing, and Rust + Tauri v2 Ed25519 License Studio.",
+            "featureList": [
+              "Offline-First POS with AES-256-GCM encrypted FIFO outbox and idempotent auto-sync",
+              "Independent per-branch inventory, atomic transfers, and side-by-side P&L analytics",
+              "20-table relational MySQL ACID engine supporting Local Vault, LAN, and TLS 1.2+ Cloud",
+              "VAT-inclusive pricing by default with ZATCA Phase-1 TLV Base64 QR and Arabic Tafqeet",
+              "Smart silent Windows printing for A4, 80mm thermal receipts, and barcode stickers",
+              "Windows DPAPI + scrypt security, 14-copy rolling SHA-256 backups, and Rust/Tauri Ed25519 License Studio"
+            ],
+            "author": { "@id": "https://mohamedredaaa.github.io/mo-erp-showcase/#author" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://mohamedredaaa.github.io/mo-erp-showcase/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "هل يستمر الكاشير في البيع والطباعة عند انقطاع الإنترنت في Mo-ERP؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "نعم. عند انقطاع الإنترنت أو الشبكة الداخلية، يواصل الكاشير إصدار الفواتير والمرتجعات والطباعة الحرارية بشكل طبيعي، وتُحفظ العمليات في طابور مشفّر AES-256-GCM ثم تُرفع تلقائياً بالترتيب دون تكرار فور عودة الاتصال."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "كيف يتعامل Mo-ERP مع التسعير شامل الضريبة وفاتورة ZATCA QR؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "يعمل النظام بالتسعير شامل الضريبة افتراضياً (مع إمكانية تعديله من الإعدادات أو داخل الفاتورة)، فمثلاً عند إدخال سعر 150 بنسبة 15% يظل الإجمالي النهائي 150.00 ويستخرج النظام تلقائياً الصافي 130.43 والضريبة 19.57 ويدرجها في رمز ZATCA Phase-1 TLV Base64 QR."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "هل يمكن إدارة عدة فروع بمخزون مستقل وعدة كاشيرات في نفس الوقت؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "نعم. يدعم Mo-ERP مخزوناً وخزائن وصلاحيات مستقلة لكل فرع مع تشغيل عدة أجهزة كاشير متزامنة عبر معاملات MySQL ACID، ويوفر شاشة مقارنة أرباح وهوامش ومبيعات كل فرع وكاشير لحظياً."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "كيف أجرب Mo-ERP أونلاين الآن بدون تثبيت؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "يمكنك فتح الديمو التفاعلي مباشرة على https://mohamedredaaa.github.io/mo-erp-showcase/demo/ وتسجيل الدخول بكلمة المرور 1234 لتجربة الفواتير والضريبة والمخزون والتقارير والطباعة داخل المتصفح فوراً."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <style>
       /* Self-hosted Tajawal (Arabic + Latin) — identical to Mo-ERP Desktop */
       @font-face {
@@ -1044,6 +1167,72 @@
       }
 
       /* Launch Banner & Footer */
+      .faq-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .faq-item {
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        box-shadow: var(--shadow-card);
+        overflow: hidden;
+      }
+
+      .faq-item summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 22px;
+        font-size: 1.03rem;
+        font-weight: 800;
+        color: var(--ink);
+        cursor: pointer;
+        transition: background-color 0.16s var(--ease-out);
+      }
+
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-item summary:hover {
+        background: var(--surface-subtle);
+      }
+
+      .faq-item summary::before {
+        content: "";
+        inline-size: 18px;
+        block-size: 18px;
+        flex: none;
+        background-color: var(--brand);
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+        rotate: -90deg;
+      }
+
+      html[dir="rtl"] .faq-item summary::before {
+        rotate: 90deg;
+      }
+
+      .faq-item[open] > summary::before {
+        rotate: 0deg;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .faq-item summary::before {
+          transition: rotate 0.2s var(--ease-out);
+        }
+      }
+
+      .faq-answer {
+        margin: 0;
+        padding: 0 22px 18px;
+        padding-inline-start: 52px;
+        color: var(--ink-2);
+        font-size: 0.96rem;
+        line-height: 1.7;
+      }
       .launch-banner {
         margin-block: 64px 40px;
         border-radius: 22px;
@@ -1335,6 +1524,7 @@
           <a href="#operations" data-i18n="navOps">التشغيل اليومي</a>
           <a href="#architecture" data-i18n="navArch">المعمارية والأمان</a>
           <a href="#comparison" data-i18n="navSpecs">المواصفات الفنية</a>
+          <a href="#faq" data-i18n="navFaq">الأسئلة الشائعة</a>
         </nav>
 
         <div class="top-actions">
@@ -1730,6 +1920,37 @@
               </tbody>
             </table>
           </div>
+        </div>
+      </section>
+
+      <!-- FAQ SECTION (SEO + GEO Answer-Engine Friendly Native Details) -->
+      <section id="faq" class="content-section" aria-labelledby="faq-heading">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <h2 id="faq-heading" data-i18n="faqHeading">الأسئلة الشائعة حول Mo-ERP</h2>
+              <p data-i18n="faqLead">إجابات مباشرة حول العمل أوفلاين، التسعير شامل الضريبة، تعدد الفروع والكاشيرات، وتجربة الديمو الأونلاين.</p>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary data-i18n="q1">هل يستمر الكاشير في البيع والطباعة عند انقطاع الإنترنت؟</summary>
+              <p class="faq-answer" data-i18n="a1">نعم. عند انقطاع الإنترنت أو الشبكة الداخلية، يواصل الكاشير إصدار الفواتير والمرتجعات والطباعة الحرارية بشكل طبيعي، وتُحفظ العمليات في طابور مشفّر AES-256-GCM ثم تُرفع تلقائياً بالترتيب دون تكرار فور عودة الاتصال.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="q2">كيف يعمل التسعير شامل الضريبة ورمز ZATCA Phase-1 QR؟</summary>
+              <p class="faq-answer" data-i18n="a2">النظام يعمل بالتسعير شامل الضريبة افتراضياً (ويمكن تعديله من الإعدادات أو داخل الفاتورة): مثلاً عند إدخال سعر 150 بنسبة 15% يظل الإجمالي النهائي 150.00 ويستخرج النظام تلقائياً الصافي 130.43 والضريبة 19.57 ويدرجها في رمز ZATCA QR القياسي.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="q3">هل يدعم تعدد الفروع بمخزون مستقل وعدة كاشيرات في نفس الوقت؟</summary>
+              <p class="faq-answer" data-i18n="a3">نعم. كل فرع يعمل بمخزون وخزائن وصلاحيات مستقلة تماماً مع دعم عدة أجهزة كاشير متزامنة عبر معاملات MySQL ACID، وتعرض شاشة التحليلات مقارنة فورية للمبيعات والربحية والهوامش لكل فرع وكاشير.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="q4">كيف أجرّب Mo-ERP أونلاين الآن وما الفرق بين الديمو ونسخة سطح المكتب؟</summary>
+              <p class="faq-answer" data-i18n="a4">يمكنك تشغيل الديمو التفاعلي فوراً داخل المتصفح بكلمة المرور 1234 لتجربة الفواتير والمخزون والتقارير والطباعة ببيانات واقعية، بينما تضيف نسخة Windows Desktop الكاملة ربط MySQL السحابي والشبكي، وتشفير Windows DPAPI، وتراخيص Ed25519، والطباعة الصامتة لـ 3 طابعات.</p>
+            </details>
+          </div>
 
           <!-- FINAL CTA BANNER -->
           <div class="launch-banner">
@@ -1761,6 +1982,8 @@
         <span data-i18n="footerCopy">Mo-ERP — معرض الأعمال الرسمي والديمو التفاعلي (تطوير محمد رضا).</span>
         <div class="footer-links">
           <a href="./demo/" data-i18n="footerDemo">الديمو الحي</a>
+          <a href="./llms.txt" class="ltr">llms.txt</a>
+          <a href="./sitemap.xml" class="ltr">sitemap.xml</a>
           <a href="https://github.com/Mohamedredaaa/mo-erp-showcase" target="_blank" rel="noopener noreferrer">GitHub Showcase</a>
           <a href="https://github.com/Mohamedredaaa" target="_blank" rel="noopener noreferrer" class="ltr">@Mohamedredaaa</a>
         </div>
@@ -1948,6 +2171,7 @@
           navOps: "التشغيل اليومي",
           navArch: "المعمارية والأمان",
           navSpecs: "المواصفات الفنية",
+          navFaq: "الأسئلة الشائعة",
           navDemo: "جرّب الديمو الحي",
           heroTitle: "نظام المحاسبة ونقاط البيع الذي يستمر في البيع عند انقطاع الإنترنت",
           heroLead: "تطبيق سطح مكتب احترافي لنظام Windows يدير المبيعات والمخزون والخزينة والأقساط وتعدد الفروع والشركات، بمزامنة تلقائية مع MySQL وفاتورة ZATCA Phase-1 QR وطباعة صامتة لـ 3 طابعات.",
@@ -2020,6 +2244,16 @@
           r6c1: "الديمو الأونلاين الحالي",
           r6c3: "يعمل مباشرة على GitHub Pages بدون تثبيت؛ الكود الأصلي ونسخة .exe محفوظان في الريبو الخاص.",
           ctaTitle: "جرّب Mo-ERP بنفسك الآن في المتصفح",
+          faqHeading: "الأسئلة الشائعة حول Mo-ERP",
+          faqLead: "إجابات مباشرة حول العمل أوفلاين، التسعير شامل الضريبة، تعدد الفروع والكاشيرات، وتجربة الديمو الأونلاين.",
+          q1: "هل يستمر الكاشير في البيع والطباعة عند انقطاع الإنترنت؟",
+          a1: "نعم. عند انقطاع الإنترنت أو الشبكة الداخلية، يواصل الكاشير إصدار الفواتير والمرتجعات والطباعة الحرارية بشكل طبيعي، وتُحفظ العمليات في طابور مشفّر AES-256-GCM ثم تُرفع تلقائياً بالترتيب دون تكرار فور عودة الاتصال.",
+          q2: "كيف يعمل التسعير شامل الضريبة ورمز ZATCA Phase-1 QR؟",
+          a2: "النظام يعمل بالتسعير شامل الضريبة افتراضياً (ويمكن تعديله من الإعدادات أو داخل الفاتورة): مثلاً عند إدخال سعر 150 بنسبة 15% يظل الإجمالي النهائي 150.00 ويستخرج النظام تلقائياً الصافي 130.43 والضريبة 19.57 ويدرجها في رمز ZATCA QR القياسي.",
+          q3: "هل يدعم تعدد الفروع بمخزون مستقل وعدة كاشيرات في نفس الوقت؟",
+          a3: "نعم. كل فرع يعمل بمخزون وخزائن وصلاحيات مستقلة تماماً مع دعم عدة أجهزة كاشير متزامنة عبر معاملات MySQL ACID، وتعرض شاشة التحليلات مقارنة فورية للمبيعات والربحية والهوامش لكل فرع وكاشير.",
+          q4: "كيف أجرّب Mo-ERP أونلاين الآن وما الفرق بين الديمو ونسخة سطح المكتب؟",
+          a4: "يمكنك تشغيل الديمو التفاعلي فوراً داخل المتصفح بكلمة المرور 1234 لتجربة الفواتير والمخزون والتقارير والطباعة ببيانات واقعية، بينما تضيف نسخة Windows Desktop الكاملة ربط MySQL السحابي والشبكي، وتشفير Windows DPAPI، وتراخيص Ed25519، والطباعة الصامتة لـ 3 طابعات.",
           ctaDesc: "سجّل الدخول بكلمة المرور 1234 وجرّب إنشاء فاتورة مبيعات، استعراض QR الضريبي، مقارنة الفروع، وإدارة الخزينة والأصناف مباشرة دون أي تثبيت.",
           ctaPrimary: "فتح الديمو التفاعلي",
           ctaRepo: "صفحة المشروع على GitHub",
@@ -2040,6 +2274,7 @@
           navOps: "Operations",
           navArch: "Architecture & Security",
           navSpecs: "Tech Stack",
+          navFaq: "FAQ",
           navDemo: "Launch Live Demo",
           heroTitle: "The multi-branch ERP & POS that never stops selling offline",
           heroLead: "A production-hardened Windows desktop suite for retail chains, supermarkets, and commercial businesses — featuring AES-256-GCM offline POS queueing, MySQL ACID sync, ZATCA Phase-1 QR, and 3-role silent printing.",
@@ -2112,6 +2347,16 @@
           r6c1: "Public Live Demo",
           r6c3: "Interactive browser build on GitHub Pages; production source and .exe remain private.",
           ctaTitle: "Experience Mo-ERP live in your browser",
+          faqHeading: "Frequently Asked Questions",
+          faqLead: "Direct answers on offline cashier continuity, VAT-inclusive invoicing, independent multi-branch inventory, and trying the live browser demo.",
+          q1: "Does the cashier keep selling and printing when the internet drops?",
+          a1: "Yes. When LAN or cloud connectivity drops, cashiers continue creating sales, returns, and 80mm thermal receipts seamlessly. Operations queue in an AES-256-GCM encrypted FIFO outbox and auto-sync idempotently in order once connectivity returns.",
+          q2: "How does VAT-inclusive pricing and ZATCA Phase-1 QR work?",
+          a2: "VAT-inclusive pricing is enabled by default (configurable in Settings or per invoice). Entering 150 at 15% VAT keeps the grand payable total at 150.00 and automatically extracts 130.43 taxable net plus 19.57 VAT for receipts and TLV Base64 ZATCA QR codes.",
+          q3: "Can Mo-ERP manage independent branch stock and simultaneous cashiers?",
+          a3: "Yes. Each branch runs with isolated warehouse inventory, cashboxes, and strict Main-Process RBAC permissions, while MySQL ACID transactions serialize multiple concurrent POS terminals and live analytics compare every branch side by side.",
+          q4: "How can I try Mo-ERP right now, and how does the demo differ from desktop?",
+          a4: "Launch the interactive browser sandbox with password 1234 to test POS invoicing, VAT extraction, reports, and printing immediately. The Windows desktop build adds LAN/TLS Cloud MySQL sync, Windows DPAPI vaulting, offline Ed25519 licensing, and 3-role silent printing.",
           ctaDesc: "Sign in with password 1234 to create POS invoices, inspect ZATCA QR codes, compare multi-branch P&L reports, and explore treasury & inventory with zero setup.",
           ctaPrimary: "Open Interactive Demo",
           ctaRepo: "View GitHub Repository",
@@ -2258,8 +2503,9 @@
         });
       }
 
-      // Initialize default Arabic RTL state
-      applyLanguage("ar");
+      // Honor ?lang=en deep link for hreflang SEO parity; default to Arabic RTL
+      const urlLang = new URLSearchParams(window.location.search).get("lang");
+      applyLanguage(urlLang === "en" ? "en" : "ar");
     </script>
   </body>
 </html>
